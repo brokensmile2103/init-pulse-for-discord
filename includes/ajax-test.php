@@ -23,6 +23,8 @@ function init_plugin_suite_pulse_for_discord_ajax_test() {
     $avatar   = isset( $_POST['avatar'] ) ? esc_url_raw( wp_unslash( $_POST['avatar'] ) ) : '';
     $color    = isset( $_POST['color'] ) ? sanitize_hex_color( wp_unslash( $_POST['color'] ) ) : '#5865F2';
     $rich     = isset( $_POST['rich'] ) && '1' === sanitize_text_field( wp_unslash( $_POST['rich'] ) );
+    $context  = isset( $_POST['context'] ) ? sanitize_key( wp_unslash( $_POST['context'] ) ) : 'general';
+    $is_wc    = 'woocommerce' === $context;
 
     if ( empty( $webhook ) ) {
         wp_send_json_error( array( 'message' => __( 'Please enter a webhook URL first.', 'init-pulse-for-discord' ) ) );
@@ -34,6 +36,16 @@ function init_plugin_suite_pulse_for_discord_ajax_test() {
     }
 
     $site_name = get_bloginfo( 'name' );
+
+    if ( $is_wc ) {
+        $test_title = __( 'Test message (WooCommerce)', 'init-pulse-for-discord' );
+        /* translators: %s: site name. */
+        $test_body  = sprintf( __( 'WooCommerce notifications of %s will be delivered to this channel.', 'init-pulse-for-discord' ), $site_name );
+    } else {
+        $test_title = __( 'Test message', 'init-pulse-for-discord' );
+        /* translators: %s: site name. */
+        $test_body  = sprintf( __( 'Init Pulse For Discord is correctly configured on %s.', 'init-pulse-for-discord' ), $site_name );
+    }
     $username  = $username ? $username : $site_name;
     $color     = $color ? $color : '#5865F2';
 
@@ -44,12 +56,8 @@ function init_plugin_suite_pulse_for_discord_ajax_test() {
             'embeds'   => array(
                 array(
                     'type'        => 'rich',
-                    'title'       => __( 'Test message', 'init-pulse-for-discord' ),
-                    'description' => sprintf(
-                        /* translators: %s: site name. */
-                        __( 'Init Pulse For Discord is correctly configured on %s.', 'init-pulse-for-discord' ),
-                        $site_name
-                    ),
+                    'title'       => $test_title,
+                    'description' => $test_body,
                     'color'       => hexdec( ltrim( $color, '#' ) ),
                     'footer'      => array( 'text' => $site_name ),
                     'timestamp'   => gmdate( 'c' ),
@@ -58,11 +66,13 @@ function init_plugin_suite_pulse_for_discord_ajax_test() {
         );
     } else {
         $payload = array(
-            'content'  => sprintf(
-                /* translators: %s: site name. */
-                __( '✅ Test message from %s — Init Pulse For Discord is configured correctly.', 'init-pulse-for-discord' ),
-                $site_name
-            ),
+            'content'  => $is_wc
+                ? '✅ ' . $test_body
+                : sprintf(
+                    /* translators: %s: site name. */
+                    __( '✅ Test message from %s — Init Pulse For Discord is configured correctly.', 'init-pulse-for-discord' ),
+                    $site_name
+                ),
             'username' => $username,
         );
     }
@@ -76,7 +86,7 @@ function init_plugin_suite_pulse_for_discord_ajax_test() {
     init_plugin_suite_pulse_for_discord_add_log_entry( array(
         'context' => 'test',
         'post_id' => 0,
-        'title'   => __( 'Test message', 'init-pulse-for-discord' ),
+        'title'   => $test_title,
         'status'  => is_wp_error( $result ) ? 'error' : 'success',
         'message' => is_wp_error( $result ) ? $result->get_error_message() : __( 'Delivered', 'init-pulse-for-discord' ),
     ) );

@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Init Pulse For Discord 1.5\n"
+"Project-Id-Version: Init Pulse For Discord 1.6\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/init-pulse-for-discord\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-09-13T16:56:51+00:00\n"
+"POT-Creation-Date: 2026-12-04T08:36:04+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: init-pulse-for-discord\n"
@@ -28,7 +28,7 @@ msgstr ""
 
 #. Description of the plugin
 #: init-pulse-for-discord.php
-msgid "Send notifications to Discord via webhooks. Custom post types, rich embeds, per-category/tag webhooks, per-post opt-out, test messages, delivery log, and hot-post milestone alerts."
+msgid "Send notifications to Discord via webhooks. Custom post types, rich embeds, per-category/tag webhooks, per-post opt-out, test messages, delivery log, hot-post milestone alerts, and WooCommerce store events (orders, refunds, stock, reviews)."
 msgstr ""
 
 #. Author of the plugin
@@ -46,38 +46,48 @@ msgstr ""
 msgid "You are not allowed to do this."
 msgstr ""
 
-#: includes/ajax-test.php:28
+#: includes/ajax-test.php:30
 msgid "Please enter a webhook URL first."
 msgstr ""
 
-#: includes/ajax-test.php:33
+#: includes/ajax-test.php:35
 msgid "This does not look like a valid Discord webhook URL."
 msgstr ""
 
-#: includes/ajax-test.php:47
-#: includes/ajax-test.php:79
+#: includes/ajax-test.php:41
+msgid "Test message (WooCommerce)"
+msgstr ""
+
+#. translators: %s: site name.
+#: includes/ajax-test.php:43
+#, php-format
+msgid "WooCommerce notifications of %s will be delivered to this channel."
+msgstr ""
+
+#: includes/ajax-test.php:45
 msgid "Test message"
 msgstr ""
 
 #. translators: %s: site name.
-#: includes/ajax-test.php:50
+#: includes/ajax-test.php:47
 #, php-format
 msgid "Init Pulse For Discord is correctly configured on %s."
 msgstr ""
 
 #. translators: %s: site name.
-#: includes/ajax-test.php:63
+#: includes/ajax-test.php:73
 #, php-format
 msgid "✅ Test message from %s — Init Pulse For Discord is configured correctly."
 msgstr ""
 
-#: includes/ajax-test.php:81
+#: includes/ajax-test.php:91
 #: includes/milestone-notify.php:272
-#: includes/webhook-dispatcher.php:360
+#: includes/webhook-dispatcher.php:381
+#: includes/woocommerce.php:1398
 msgid "Delivered"
 msgstr ""
 
-#: includes/ajax-test.php:88
+#: includes/ajax-test.php:98
 msgid "Test message sent! Check your Discord channel."
 msgstr ""
 
@@ -92,305 +102,312 @@ msgid "Sending…"
 msgstr ""
 
 #: includes/settings-page.php:138
-#: includes/settings-page.php:419
+#: includes/settings-page.php:435
+#: includes/woocommerce.php:670
 msgid "Send Test Message"
 msgstr ""
 
-#: includes/settings-page.php:246
+#: includes/settings-page.php:139
+msgid "Request failed. Please try again."
+msgstr ""
+
+#: includes/settings-page.php:256
 msgid "Delivery log cleared."
 msgstr ""
 
-#: includes/settings-page.php:252
+#: includes/settings-page.php:262
 msgid "Discord Notifications"
 msgstr ""
 
-#: includes/settings-page.php:260
+#: includes/settings-page.php:270
 msgid "Enable Discord Notifications"
 msgstr ""
 
-#: includes/settings-page.php:268
+#: includes/settings-page.php:278
 msgid "Send notifications to Discord when content is published."
 msgstr ""
 
-#: includes/settings-page.php:271
+#: includes/settings-page.php:281
 msgid "This page configures options only. Hook the actual sending into publish/update events."
 msgstr ""
 
-#: includes/settings-page.php:276
+#: includes/settings-page.php:286
 msgid "Post Types"
 msgstr ""
 
-#: includes/settings-page.php:279
+#: includes/settings-page.php:289
 msgid "Notify These Post Types"
 msgstr ""
 
-#: includes/settings-page.php:292
+#: includes/settings-page.php:302
 msgid "Choose which post types should trigger a Discord notification. Custom post types are supported."
 msgstr ""
 
-#: includes/settings-page.php:297
+#: includes/settings-page.php:307
 msgid "Events to Notify"
 msgstr ""
 
-#: includes/settings-page.php:300
+#: includes/settings-page.php:310
 msgid "Notify On"
 msgstr ""
 
-#: includes/settings-page.php:306
+#: includes/settings-page.php:316
 msgid "A tracked item is published"
 msgstr ""
 
-#: includes/settings-page.php:312
+#: includes/settings-page.php:322
 msgid "An existing item is updated (status remains publish)"
 msgstr ""
 
-#: includes/settings-page.php:315
+#: includes/settings-page.php:325
 msgid "Applies to whichever post types are selected above."
 msgstr ""
 
-#: includes/settings-page.php:320
+#: includes/settings-page.php:330
 msgid "Hot Post Milestones"
 msgstr ""
 
 #. translators: %s: link to the Init View Count plugin page.
-#: includes/settings-page.php:330
+#: includes/settings-page.php:340
 #, php-format
 msgid "This feature requires the %s plugin to be active on this site."
 msgstr ""
 
-#: includes/settings-page.php:338
+#: includes/settings-page.php:348
 msgid "You can still configure the fields below now — they will start working automatically as soon as Init View Count is installed and activated, no need to re-save."
 msgstr ""
 
-#: includes/settings-page.php:346
+#: includes/settings-page.php:356
 msgid "Notify on View Milestones"
 msgstr ""
 
-#: includes/settings-page.php:353
+#: includes/settings-page.php:363
 msgid "Send a Discord notification when a tracked post's total view count (from Init View Count) crosses one of the milestones below."
 msgstr ""
 
-#: includes/settings-page.php:356
+#: includes/settings-page.php:366
 msgid "Uses the same post types selected in \"Post Types\" above. Each milestone is only ever sent once per post."
 msgstr ""
 
-#: includes/settings-page.php:362
+#: includes/settings-page.php:372
 msgid "View Milestones"
 msgstr ""
 
-#: includes/settings-page.php:370
+#: includes/settings-page.php:380
 msgid "Comma-separated view counts. A notification fires once when total views reach or pass each one, in ascending order."
 msgstr ""
 
-#: includes/settings-page.php:376
+#: includes/settings-page.php:386
 msgid "Milestone Message Template"
 msgstr ""
 
-#: includes/settings-page.php:384
+#: includes/settings-page.php:394
 msgid "Uses the same placeholders as the post template above, plus:"
 msgstr ""
 
-#: includes/settings-page.php:385
+#: includes/settings-page.php:395
 msgid "Current total views, formatted (e.g. 12,345)"
 msgstr ""
 
-#: includes/settings-page.php:386
+#: includes/settings-page.php:396
 msgid "Current total views, abbreviated (e.g. 12.3K)"
 msgstr ""
 
-#: includes/settings-page.php:387
+#: includes/settings-page.php:397
 msgid "The milestone that was just crossed"
 msgstr ""
 
-#: includes/settings-page.php:392
+#: includes/settings-page.php:402
 msgid "Webhook & Identity"
 msgstr ""
 
 #. translators: 1: Categories admin screen link text, 2: Tags admin screen link text.
-#: includes/settings-page.php:400
+#: includes/settings-page.php:410
 #, php-format
 msgid "Tip: you can also set a dedicated Discord Webhook (with its own Username/Avatar, and an option to skip this global webhook) per %1$s or %2$s."
 msgstr ""
 
-#: includes/settings-page.php:401
+#: includes/settings-page.php:411
 msgid "Category"
 msgstr ""
 
-#: includes/settings-page.php:402
+#: includes/settings-page.php:412
 msgid "Tag"
 msgstr ""
 
-#: includes/settings-page.php:411
+#: includes/settings-page.php:421
 msgid "Discord Webhook URL"
 msgstr ""
 
-#: includes/settings-page.php:421
+#: includes/settings-page.php:437
 msgid "Paste the full webhook URL from your Discord channel."
 msgstr ""
 
-#: includes/settings-page.php:427
+#: includes/settings-page.php:443
 msgid "Default Username"
 msgstr ""
 
-#: includes/settings-page.php:433
+#: includes/settings-page.php:449
 msgid "Shown as the sender name (e.g., \"Init Bot\")."
 msgstr ""
 
-#: includes/settings-page.php:438
+#: includes/settings-page.php:454
+#: includes/woocommerce.php:690
 msgid "Avatar URL"
 msgstr ""
 
-#: includes/settings-page.php:445
+#: includes/settings-page.php:461
 msgid "Public image URL used as the webhook avatar (optional)."
 msgstr ""
 
-#: includes/settings-page.php:449
+#: includes/settings-page.php:465
 msgid "Content & Media"
 msgstr ""
 
-#: includes/settings-page.php:452
+#: includes/settings-page.php:468
 msgid "Include Featured Image"
 msgstr ""
 
-#: includes/settings-page.php:459
+#: includes/settings-page.php:475
 msgid "Attach the featured image to the Discord embed (if available)."
 msgstr ""
 
-#: includes/settings-page.php:465
+#: includes/settings-page.php:481
 msgid "Image Size"
 msgstr ""
 
-#: includes/settings-page.php:477
+#: includes/settings-page.php:493
 msgid "Embed Style"
 msgstr ""
 
-#: includes/settings-page.php:480
+#: includes/settings-page.php:496
 msgid "Use Rich Embed"
 msgstr ""
 
-#: includes/settings-page.php:487
+#: includes/settings-page.php:503
 msgid "Send a formatted embed (title, description, color, footer) instead of plain text."
 msgstr ""
 
-#: includes/settings-page.php:490
+#: includes/settings-page.php:506
 msgid "When disabled, the plugin falls back to the plain-text format used before version 1.1."
 msgstr ""
 
-#: includes/settings-page.php:496
+#: includes/settings-page.php:512
+#: includes/woocommerce.php:699
 msgid "Embed Color"
 msgstr ""
 
-#: includes/settings-page.php:502
+#: includes/settings-page.php:518
 msgid "Accent color shown on the left edge of the embed."
 msgstr ""
 
-#: includes/settings-page.php:506
+#: includes/settings-page.php:522
 msgid "Message Template"
 msgstr ""
 
-#: includes/settings-page.php:509
+#: includes/settings-page.php:525
 msgid "New/Updated Post Template"
 msgstr ""
 
-#: includes/settings-page.php:517
+#: includes/settings-page.php:533
 msgid "Used as the embed description when Rich Embed is enabled, or as the full message otherwise."
 msgstr ""
 
-#: includes/settings-page.php:518
+#: includes/settings-page.php:534
 msgid "Available placeholders:"
 msgstr ""
 
-#: includes/settings-page.php:519
+#: includes/settings-page.php:535
 msgid "Post title"
 msgstr ""
 
-#: includes/settings-page.php:520
+#: includes/settings-page.php:536
 msgid "Post title linked to URL"
 msgstr ""
 
-#: includes/settings-page.php:521
+#: includes/settings-page.php:537
 msgid "Post URL"
 msgstr ""
 
-#: includes/settings-page.php:522
+#: includes/settings-page.php:538
 msgid "Post excerpt (trimmed)"
 msgstr ""
 
-#: includes/settings-page.php:523
+#: includes/settings-page.php:539
 msgid "Your site name"
 msgstr ""
 
-#: includes/settings-page.php:524
+#: includes/settings-page.php:540
 msgid "Post author display name"
 msgstr ""
 
-#: includes/settings-page.php:525
+#: includes/settings-page.php:541
 msgid "Comma-separated category names"
 msgstr ""
 
-#: includes/settings-page.php:526
+#: includes/settings-page.php:542
 msgid "Comma-separated tag names"
 msgstr ""
 
-#: includes/settings-page.php:527
+#: includes/settings-page.php:543
 msgid "Post type label"
 msgstr ""
 
-#: includes/settings-page.php:528
+#: includes/settings-page.php:544
 msgid "Published date (site format)"
 msgstr ""
 
-#: includes/settings-page.php:533
+#: includes/settings-page.php:555
 msgid "Reliability & Safety"
 msgstr ""
 
-#: includes/settings-page.php:536
+#: includes/settings-page.php:558
 msgid "Request Timeout (seconds)"
 msgstr ""
 
-#: includes/settings-page.php:546
+#: includes/settings-page.php:568
 msgid "Retry Attempts"
 msgstr ""
 
-#: includes/settings-page.php:561
+#: includes/settings-page.php:583
 msgid "Delivery Log"
 msgstr ""
 
 #. translators: %d: maximum number of stored log entries.
-#: includes/settings-page.php:567
+#: includes/settings-page.php:589
 #, php-format
 msgid "Shows the last %d webhook deliveries (newest first) for troubleshooting."
 msgstr ""
 
-#: includes/settings-page.php:579
+#: includes/settings-page.php:601
 msgid "No deliveries yet."
 msgstr ""
 
-#: includes/settings-page.php:586
+#: includes/settings-page.php:608
 msgid "Time"
 msgstr ""
 
-#: includes/settings-page.php:587
+#: includes/settings-page.php:609
 msgid "Item"
 msgstr ""
 
-#: includes/settings-page.php:588
+#: includes/settings-page.php:610
 msgid "Status"
 msgstr ""
 
-#: includes/settings-page.php:589
+#: includes/settings-page.php:611
 msgid "Detail"
 msgstr ""
 
-#: includes/settings-page.php:599
+#: includes/settings-page.php:621
 msgid "Success"
 msgstr ""
 
-#: includes/settings-page.php:601
+#: includes/settings-page.php:623
 msgid "Error"
 msgstr ""
 
-#: includes/settings-page.php:613
+#: includes/settings-page.php:635
 msgid "Clear Log"
 msgstr ""
 
@@ -410,104 +427,387 @@ msgstr ""
 msgid "Skips the publish notification (and any future update or view-milestone alerts) for this post."
 msgstr ""
 
-#: includes/taxonomy-discord-roles.php:31
-#: includes/taxonomy-discord-roles.php:109
+#: includes/taxonomy-discord-roles.php:33
+#: includes/taxonomy-discord-roles.php:111
 msgid "Discord Role ID"
-msgstr ""
-
-#: includes/taxonomy-discord-roles.php:36
-#: includes/taxonomy-discord-roles.php:117
-msgid "Enter Role ID for this term"
 msgstr ""
 
 #: includes/taxonomy-discord-roles.php:38
 #: includes/taxonomy-discord-roles.php:119
+msgid "Enter Role ID for this term"
+msgstr ""
+
+#: includes/taxonomy-discord-roles.php:40
+#: includes/taxonomy-discord-roles.php:121
 msgid "Used to mention a specific role when posts in this term are notified."
 msgstr ""
 
-#: includes/taxonomy-discord-roles.php:43
-#: includes/taxonomy-discord-roles.php:126
+#: includes/taxonomy-discord-roles.php:45
+#: includes/taxonomy-discord-roles.php:128
 msgid "Discord Role ID (all-posts role)"
-msgstr ""
-
-#: includes/taxonomy-discord-roles.php:48
-#: includes/taxonomy-discord-roles.php:134
-msgid "Enter Role ID for all-posts notifications (optional)"
 msgstr ""
 
 #: includes/taxonomy-discord-roles.php:50
 #: includes/taxonomy-discord-roles.php:136
+msgid "Enter Role ID for all-posts notifications (optional)"
+msgstr ""
+
+#: includes/taxonomy-discord-roles.php:52
+#: includes/taxonomy-discord-roles.php:138
 msgid "Optional: mention a broader role subscribed to all updates."
 msgstr ""
 
-#: includes/taxonomy-discord-roles.php:55
-#: includes/taxonomy-discord-roles.php:143
+#: includes/taxonomy-discord-roles.php:57
+#: includes/taxonomy-discord-roles.php:145
 msgid "Discord Webhook URL (this term only)"
 msgstr ""
 
-#: includes/taxonomy-discord-roles.php:62
-#: includes/taxonomy-discord-roles.php:159
+#: includes/taxonomy-discord-roles.php:64
+#: includes/taxonomy-discord-roles.php:161
 msgid "Optional: send posts in this term to a dedicated Discord webhook instead of (or in addition to) the global one."
 msgstr ""
 
-#: includes/taxonomy-discord-roles.php:67
-#: includes/taxonomy-discord-roles.php:166
+#: includes/taxonomy-discord-roles.php:69
+#: includes/taxonomy-discord-roles.php:168
 msgid "Username (this term only)"
 msgstr ""
 
-#: includes/taxonomy-discord-roles.php:72
-#: includes/taxonomy-discord-roles.php:174
+#: includes/taxonomy-discord-roles.php:74
+#: includes/taxonomy-discord-roles.php:176
 msgid "Leave blank to use the global Default Username"
 msgstr ""
 
-#: includes/taxonomy-discord-roles.php:76
-#: includes/taxonomy-discord-roles.php:180
+#: includes/taxonomy-discord-roles.php:78
+#: includes/taxonomy-discord-roles.php:182
 msgid "Avatar URL (this term only)"
 msgstr ""
 
-#: includes/taxonomy-discord-roles.php:81
-#: includes/taxonomy-discord-roles.php:188
+#: includes/taxonomy-discord-roles.php:83
+#: includes/taxonomy-discord-roles.php:190
 msgid "Leave blank to use the global Avatar URL"
 msgstr ""
 
-#: includes/taxonomy-discord-roles.php:90
-#: includes/taxonomy-discord-roles.php:193
+#: includes/taxonomy-discord-roles.php:92
+#: includes/taxonomy-discord-roles.php:195
 msgid "Only send to this webhook"
 msgstr ""
 
-#: includes/taxonomy-discord-roles.php:93
-#: includes/taxonomy-discord-roles.php:203
+#: includes/taxonomy-discord-roles.php:95
+#: includes/taxonomy-discord-roles.php:205
 msgid "When enabled, posts in this term skip the global webhook and are sent only to the webhook above."
 msgstr ""
 
-#: includes/taxonomy-discord-roles.php:200
+#: includes/taxonomy-discord-roles.php:202
 msgid "Skip the global webhook for posts in this term."
 msgstr ""
 
 #. translators: %s: category or tag name.
-#: includes/webhook-dispatcher.php:148
+#: includes/webhook-dispatcher.php:155
 #, php-format
 msgid "Term: %s"
 msgstr ""
 
 #. translators: %d: HTTP status code returned by Discord.
-#: includes/webhook-dispatcher.php:323
+#: includes/webhook-dispatcher.php:344
 #, php-format
 msgid "Discord webhook responded with HTTP %d."
 msgstr ""
 
-#: includes/webhook-dispatcher.php:328
+#: includes/webhook-dispatcher.php:349
 msgid "Discord webhook unreachable after retries."
 msgstr ""
 
-#: includes/webhook-dispatcher.php:338
+#: includes/webhook-dispatcher.php:359
 msgid "New post"
 msgstr ""
 
-#: includes/webhook-dispatcher.php:339
+#: includes/webhook-dispatcher.php:360
 msgid "Update"
 msgstr ""
 
-#: init-pulse-for-discord.php:49
+#: includes/woocommerce.php:172
+msgid "Pending payment"
+msgstr ""
+
+#: includes/woocommerce.php:173
+msgid "Processing"
+msgstr ""
+
+#: includes/woocommerce.php:174
+msgid "On hold"
+msgstr ""
+
+#: includes/woocommerce.php:175
+msgid "Completed"
+msgstr ""
+
+#: includes/woocommerce.php:176
+msgid "Cancelled"
+msgstr ""
+
+#: includes/woocommerce.php:177
+msgid "Refunded"
+msgstr ""
+
+#: includes/woocommerce.php:178
+msgid "Failed"
+msgstr ""
+
+#: includes/woocommerce.php:233
+msgid "Guest"
+msgstr ""
+
+#. translators: %d: number of additional order items not listed.
+#: includes/woocommerce.php:264
+#, php-format
+msgid "• …and %d more"
+msgstr ""
+
+#: includes/woocommerce.php:614
+msgid "WooCommerce"
+msgstr ""
+
+#. translators: %s: link to the WooCommerce plugin page.
+#: includes/woocommerce.php:624
+#, php-format
+msgid "This section requires the %s plugin to be active on this site."
+msgstr ""
+
+#: includes/woocommerce.php:638
+msgid "Its settings are disabled until then; any values saved earlier are kept as they are."
+msgstr ""
+
+#: includes/woocommerce.php:646
+msgid "Enable WooCommerce Notifications"
+msgstr ""
+
+#: includes/woocommerce.php:648
+msgid "Send store events (orders, refunds, stock, reviews) to Discord."
+msgstr ""
+
+#: includes/woocommerce.php:649
+msgid "Requires \"Enable Discord Notifications\" above to be on as well."
+msgstr ""
+
+#: includes/woocommerce.php:654
+msgid "WooCommerce Webhook URL"
+msgstr ""
+
+#: includes/woocommerce.php:672
+msgid "A dedicated channel for store events. Leave blank to use the global Discord Webhook URL."
+msgstr ""
+
+#: includes/woocommerce.php:678
+msgid "Username & Avatar"
+msgstr ""
+
+#: includes/woocommerce.php:684
+msgid "e.g. Store Bot"
+msgstr ""
+
+#: includes/woocommerce.php:694
+msgid "Optional. Leave blank to use the global Default Username / Avatar URL."
+msgstr ""
+
+#: includes/woocommerce.php:706
+msgid "Used for new orders. Other events use their own colors (gold for high-value orders, red for cancellations and out of stock, green for completed orders and restocks…)."
+msgstr ""
+
+#: includes/woocommerce.php:711
+msgid "Mention Role ID"
+msgstr ""
+
+#: includes/woocommerce.php:719
+msgid "Optional. Discord role mentioned on every WooCommerce notification (e.g. your shop team)."
+msgstr ""
+
+#: includes/woocommerce.php:724
+msgid "Store Events"
+msgstr ""
+
+#: includes/woocommerce.php:727
+msgid "New order (once it is paid or on hold)"
+msgstr ""
+
+#: includes/woocommerce.php:728
+msgid "Order status changes (statuses below)"
+msgstr ""
+
+#: includes/woocommerce.php:729
+msgid "Refunds (full and partial)"
+msgstr ""
+
+#: includes/woocommerce.php:730
+#: includes/woocommerce.php:1222
+msgid "Low stock"
+msgstr ""
+
+#: includes/woocommerce.php:731
+#: includes/woocommerce.php:1223
+msgid "Out of stock"
+msgstr ""
+
+#: includes/woocommerce.php:732
+#: includes/woocommerce.php:1224
+msgid "Back in stock"
+msgstr ""
+
+#: includes/woocommerce.php:733
+msgid "New approved product review"
+msgstr ""
+
+#: includes/woocommerce.php:739
+msgid "Notify These Statuses"
+msgstr ""
+
+#: includes/woocommerce.php:751
+msgid "Used by \"Order status changes\". A transition that already triggered the \"New order\" message is not sent twice."
+msgstr ""
+
+#: includes/woocommerce.php:756
+msgid "Order Thresholds"
+msgstr ""
+
+#: includes/woocommerce.php:759
+msgid "Only notify new orders with a total of at least"
+msgstr ""
+
+#: includes/woocommerce.php:767
+msgid "Highlight as a high-value order from"
+msgstr ""
+
+#: includes/woocommerce.php:773
+msgid "and mention role"
+msgstr ""
+
+#: includes/woocommerce.php:778
+msgid "Role ID (optional)"
+msgstr ""
+
+#: includes/woocommerce.php:781
+msgid "Amounts in your store currency. Use 0 to disable either threshold."
+msgstr ""
+
+#: includes/woocommerce.php:786
+msgid "Products"
+msgstr ""
+
+#: includes/woocommerce.php:789
+msgid "Add price, stock and SKU to product publish/update embeds"
+msgstr ""
+
+#: includes/woocommerce.php:790
+msgid "Send product publish/update notifications to the WooCommerce webhook instead of the global one"
+msgstr ""
+
+#. translators: 1: "Products" post type label, 2: Product categories admin screen link, 3: Product tags admin screen link.
+#: includes/woocommerce.php:796
+#, php-format
+msgid "Product publish/update notifications follow the \"%1$s\" post type checkbox above. Role IDs and dedicated webhooks can also be set per %2$s or %3$s."
+msgstr ""
+
+#: includes/woocommerce.php:797
+msgid "Product"
+msgstr ""
+
+#: includes/woocommerce.php:798
+msgid "Product category"
+msgstr ""
+
+#: includes/woocommerce.php:799
+msgid "Product tag"
+msgstr ""
+
+#: includes/woocommerce.php:804
+msgid "Extra placeholders for the product template:"
+msgstr ""
+
+#: includes/woocommerce.php:811
+msgid "Privacy & Performance"
+msgstr ""
+
+#: includes/woocommerce.php:814
+msgid "Shorten customer last names (e.g. \"John D.\")"
+msgstr ""
+
+#: includes/woocommerce.php:815
+msgid "Send store events in the background (recommended)"
+msgstr ""
+
+#: includes/woocommerce.php:817
+msgid "Email addresses, phone numbers and street addresses are never sent to Discord. Background sending uses the Action Scheduler bundled with WooCommerce, so checkout is never slowed down."
+msgstr ""
+
+#: includes/woocommerce.php:821
+msgid "New Order Template"
+msgstr ""
+
+#: includes/woocommerce.php:822
+msgid "Status Change Template"
+msgstr ""
+
+#: includes/woocommerce.php:823
+msgid "Refund Template"
+msgstr ""
+
+#: includes/woocommerce.php:824
+msgid "Stock Alert Template"
+msgstr ""
+
+#: includes/woocommerce.php:825
+msgid "Review Template"
+msgstr ""
+
+#. translators: %s: order number.
+#: includes/woocommerce.php:1187
+#, php-format
+msgid "New order #%s"
+msgstr ""
+
+#. translators: %s: order number.
+#: includes/woocommerce.php:1192
+#, php-format
+msgid "💰 High-value order #%s"
+msgstr ""
+
+#. translators: 1: order number, 2: new order status label.
+#: includes/woocommerce.php:1202
+#, php-format
+msgid "Order #%1$s: %2$s"
+msgstr ""
+
+#. translators: %s: order number.
+#: includes/woocommerce.php:1212
+#, php-format
+msgid "Refund on order #%s"
+msgstr ""
+
+#: includes/woocommerce.php:1258
+msgid "Anonymous"
+msgstr ""
+
+#: includes/woocommerce.php:1259
+msgid "(verified owner)"
+msgstr ""
+
+#. translators: %s: product name.
+#: includes/woocommerce.php:1263
+#, php-format
+msgid "New review: %s"
+msgstr ""
+
+#: includes/woocommerce.php:1464
+msgid "Price"
+msgstr ""
+
+#: includes/woocommerce.php:1469
+msgid "Stock"
+msgstr ""
+
+#: includes/woocommerce.php:1477
+msgid "SKU"
+msgstr ""
+
+#: init-pulse-for-discord.php:64
 msgid "Settings"
 msgstr ""

@@ -2,7 +2,8 @@
 /**
  * Taxonomy Discord Role IDs & Per-Term Webhook
  * Adds Role ID fields, and an optional dedicated Discord Webhook (with its
- * own identity + "exclusive" routing), to categories and tags (blog scope).
+ * own identity + "exclusive" routing), to categories and tags (and, when
+ * WooCommerce is active, to product categories and product tags).
  */
 
 if ( ! defined( 'ABSPATH' ) ) exit;
@@ -18,7 +19,8 @@ add_action( 'admin_init', function () {
         return;
     }
 
-    $taxonomies = array( 'category', 'post_tag' );
+    // category + post_tag, plus product_cat + product_tag when WooCommerce is active.
+    $taxonomies = init_plugin_suite_pulse_for_discord_get_role_taxonomies();
 
     foreach ( $taxonomies as $tax ) {
 

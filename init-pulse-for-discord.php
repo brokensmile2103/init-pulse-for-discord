@@ -2,15 +2,15 @@
 /**
  * Plugin Name: Init Pulse For Discord
  * Plugin URI: https://inithtml.com/plugin/init-pulse-for-discord/
- * Description: Send notifications to Discord via webhooks. Custom post types, rich embeds, per-category/tag webhooks, per-post opt-out, test messages, delivery log, and hot-post milestone alerts.
- * Version: 1.5
+ * Description: Send notifications to Discord via webhooks. Custom post types, rich embeds, per-category/tag webhooks, per-post opt-out, test messages, delivery log, hot-post milestone alerts, and WooCommerce store events (orders, refunds, stock, reviews).
+ * Version: 1.6
  * Author: Init HTML
  * Author URI: https://inithtml.com/
  * Text Domain: init-pulse-for-discord
  * Domain Path: /languages
  * Requires at least: 5.5
- * Tested up to: 7.1
  * Requires PHP: 7.4
+ * WC requires at least: 6.0
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  */
@@ -18,7 +18,7 @@
 defined('ABSPATH') || exit;
 
 // ===== CONSTANTS ===== //
-define( 'INIT_PLUGIN_SUITE_PULSE_FOR_DISCORD_VERSION',      '1.5' );
+define( 'INIT_PLUGIN_SUITE_PULSE_FOR_DISCORD_VERSION',      '1.6' );
 define( 'INIT_PLUGIN_SUITE_PULSE_FOR_DISCORD_SLUG',         'init-pulse-for-discord' );
 define( 'INIT_PLUGIN_SUITE_PULSE_FOR_DISCORD_OPTION',       'init_plugin_suite_pulse_for_discord_settings' );
 
@@ -31,9 +31,24 @@ require_once INIT_PLUGIN_SUITE_PULSE_FOR_DISCORD_INCLUDES_PATH . 'delivery-log.p
 require_once INIT_PLUGIN_SUITE_PULSE_FOR_DISCORD_INCLUDES_PATH . 'webhook-dispatcher.php';
 require_once INIT_PLUGIN_SUITE_PULSE_FOR_DISCORD_INCLUDES_PATH . 'skip-notification.php';
 require_once INIT_PLUGIN_SUITE_PULSE_FOR_DISCORD_INCLUDES_PATH . 'milestone-notify.php';
+require_once INIT_PLUGIN_SUITE_PULSE_FOR_DISCORD_INCLUDES_PATH . 'woocommerce.php';
 require_once INIT_PLUGIN_SUITE_PULSE_FOR_DISCORD_INCLUDES_PATH . 'settings-page.php';
 require_once INIT_PLUGIN_SUITE_PULSE_FOR_DISCORD_INCLUDES_PATH . 'taxonomy-discord-roles.php';
 require_once INIT_PLUGIN_SUITE_PULSE_FOR_DISCORD_INCLUDES_PATH . 'ajax-test.php';
+
+// ==========================
+// WooCommerce feature compatibility
+// ==========================
+
+// Declare compatibility with High-Performance Order Storage (orders are only
+// read through the WC_Order CRUD API) and the Cart/Checkout blocks (no
+// checkout UI is touched). No-op when WooCommerce is not active.
+add_action( 'before_woocommerce_init', function () {
+    if ( class_exists( '\Automattic\WooCommerce\Utilities\FeaturesUtil' ) ) {
+        \Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', __FILE__, true );
+        \Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'cart_checkout_blocks', __FILE__, true );
+    }
+} );
 
 // ==========================
 // Settings link

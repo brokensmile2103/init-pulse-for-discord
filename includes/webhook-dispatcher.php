@@ -48,6 +48,13 @@ function init_plugin_suite_pulse_for_discord_get_post_types() {
     return array_values( array_filter( array_map( 'sanitize_key', $saved ) ) );
 }
 
+// Taxonomies whose terms can carry Discord Role IDs and per-term webhooks.
+// WooCommerce's product_cat / product_tag are added by includes/woocommerce.php.
+function init_plugin_suite_pulse_for_discord_get_role_taxonomies() {
+    $taxonomies = (array) apply_filters( 'init_plugin_suite_pulse_for_discord_taxonomies', array( 'category', 'post_tag' ) );
+    return array_values( array_unique( array_filter( array_map( 'sanitize_key', $taxonomies ) ) ) );
+}
+
 // Return public, selectable post types (attachments excluded) for the settings UI.
 function init_plugin_suite_pulse_for_discord_get_selectable_post_types() {
     $post_types = get_post_types( array( 'public' => true ), 'objects' );
@@ -78,7 +85,7 @@ function init_plugin_suite_pulse_for_discord_collect_roles_for_post( $post_id ) 
     $roles      = array(); // specific per-term
     $roles_all  = array(); // all-posts per-term
 
-    foreach ( array( 'category', 'post_tag' ) as $tax ) {
+    foreach ( init_plugin_suite_pulse_for_discord_get_role_taxonomies() as $tax ) {
         $terms = get_the_terms( $post_id, $tax );
         if ( empty( $terms ) || is_wp_error( $terms ) ) continue;
 
@@ -122,7 +129,7 @@ function init_plugin_suite_pulse_for_discord_collect_webhook_targets( $post_id, 
     $targets     = array(); // Keyed by webhook URL to dedupe.
     $skip_global = false;
 
-    foreach ( array( 'category', 'post_tag' ) as $tax ) {
+    foreach ( init_plugin_suite_pulse_for_discord_get_role_taxonomies() as $tax ) {
         $terms = get_the_terms( $post_id, $tax );
         if ( empty( $terms ) || is_wp_error( $terms ) ) continue;
 
@@ -146,6 +153,7 @@ function init_plugin_suite_pulse_for_discord_collect_webhook_targets( $post_id, 
                 'avatar'   => '' !== $avatar ? $avatar : $opts['avatar'],
                 /* translators: %s: category or tag name. */
                 'label'    => sprintf( __( 'Term: %s', 'init-pulse-for-discord' ), $term->name ),
+                'source'   => 'term',
             );
         }
     }
@@ -156,10 +164,18 @@ function init_plugin_suite_pulse_for_discord_collect_webhook_targets( $post_id, 
             'username' => $opts['username'],
             'avatar'   => $opts['avatar'],
             'label'    => '',
+            'source'   => 'global',
         );
     }
 
-    return array_values( $targets );
+    /**
+     * Filter the resolved webhook destinations of a post (publish/update and
+     * milestone notifications). Each target: webhook, username, avatar, label,
+     * source ('global' or 'term').
+     */
+    $targets = apply_filters( 'init_plugin_suite_pulse_for_discord_webhook_targets', array_values( $targets ), $post_id, $opts );
+
+    return is_array( $targets ) ? array_values( $targets ) : array();
 }
 
 // Build a comma-separated term name list for a post/taxonomy (empty string if none).
@@ -175,7 +191,7 @@ function init_plugin_suite_pulse_for_discord_get_term_names( $post_id, $taxonomy
 function init_plugin_suite_pulse_for_discord_get_placeholders( $post ) {
     $post_type_obj = get_post_type_object( $post->post_type );
 
-    return array(
+    $placeholders = array(
         '{title}'      => get_the_title( $post ),
         '{title_url}'  => sprintf( '[%s](%s)', get_the_title( $post ), get_permalink( $post ) ),
         '{url}'        => get_permalink( $post ),
@@ -187,6 +203,11 @@ function init_plugin_suite_pulse_for_discord_get_placeholders( $post ) {
         '{post_type}'  => $post_type_obj ? $post_type_obj->labels->singular_name : $post->post_type,
         '{date}'       => get_the_date( '', $post ),
     );
+
+    // Lets integrations (e.g. WooCommerce: {price}, {sku}...) add their own placeholders.
+    $placeholders = apply_filters( 'init_plugin_suite_pulse_for_discord_placeholders', $placeholders, $post );
+
+    return is_array( $placeholders ) ? $placeholders : array();
 }
 
 // Build message text from template and post
@@ -363,6 +384,75 @@ function init_plugin_suite_pulse_for_discord_dispatch_and_log( $post, $context, 
 }
 
 /**
+ * Build + dispatch a publish/update notification — immediately by default,
+ * or at the end of the current request ('shutdown') when an integration asks
+ * for it via the 'init_plugin_suite_pulse_for_discord_defer_dispatch' filter.
+ *
+ * Deferring matters for post types whose data is saved AFTER the post status
+ * changes (e.g. WooCommerce products: price, SKU and stock are stored after
+ * 'transition_post_status'). A deferred post is notified at most once per
+ * request; "publish" wins over "update" if both happen in the same save.
+ *
+ * @param WP_Post $post    Post being notified.
+ * @param string  $context 'publish' or 'update'.
+ */
+function init_plugin_suite_pulse_for_discord_notify_post( $post, $context ) {
+    if ( apply_filters( 'init_plugin_suite_pulse_for_discord_defer_dispatch', false, $post, $context ) ) {
+        init_plugin_suite_pulse_for_discord_defer_post( $post->ID, $context );
+        return;
+    }
+
+    $built = init_plugin_suite_pulse_for_discord_build_payload( $post->ID, $context );
+    if ( ! $built ) return;
+
+    list( $payload, $opts ) = $built;
+    init_plugin_suite_pulse_for_discord_dispatch_and_log( $post, $context, $payload, $opts );
+}
+
+/**
+ * Request-scoped queue of deferred notifications (post ID => context).
+ * Called with no arguments, returns the queue and empties it.
+ *
+ * @param int|null    $post_id Post ID to queue, or null to flush.
+ * @param string|null $context 'publish' or 'update'.
+ * @return array
+ */
+function init_plugin_suite_pulse_for_discord_defer_post( $post_id = null, $context = null ) {
+    static $queue = array();
+
+    if ( null === $post_id ) {
+        $items = $queue;
+        $queue = array();
+        return $items;
+    }
+
+    if ( empty( $queue ) ) {
+        add_action( 'shutdown', 'init_plugin_suite_pulse_for_discord_flush_deferred_posts' );
+    }
+
+    if ( ! isset( $queue[ $post_id ] ) || 'publish' === $context ) {
+        $queue[ $post_id ] = $context;
+    }
+
+    return $queue;
+}
+
+// Send every deferred notification, re-reading each post fresh.
+function init_plugin_suite_pulse_for_discord_flush_deferred_posts() {
+    foreach ( init_plugin_suite_pulse_for_discord_defer_post() as $post_id => $context ) {
+        clean_post_cache( $post_id );
+        $post = get_post( $post_id );
+        if ( ! $post || 'publish' !== $post->post_status ) continue;
+
+        $built = init_plugin_suite_pulse_for_discord_build_payload( $post_id, $context );
+        if ( ! $built ) continue;
+
+        list( $payload, $opts ) = $built;
+        init_plugin_suite_pulse_for_discord_dispatch_and_log( $post, $context, $payload, $opts );
+    }
+}
+
+/**
  * Event callbacks (NO overrides)
  */
 
@@ -379,11 +469,7 @@ function init_plugin_suite_pulse_for_discord_on_publish( $new_status, $old_statu
     // Respect user option
     if ( get_option( 'init_plugin_suite_pulse_for_discord_notify_new_post', '1' ) !== '1' ) return;
 
-    $built = init_plugin_suite_pulse_for_discord_build_payload( $post->ID, 'publish' );
-    if ( ! $built ) return;
-
-    list( $payload, $opts ) = $built;
-    init_plugin_suite_pulse_for_discord_dispatch_and_log( $post, 'publish', $payload, $opts );
+    init_plugin_suite_pulse_for_discord_notify_post( $post, 'publish' );
 }
 add_action( 'transition_post_status', 'init_plugin_suite_pulse_for_discord_on_publish', 10, 3 );
 
@@ -403,11 +489,7 @@ function init_plugin_suite_pulse_for_discord_on_update( $post_ID, $post_after, $
     // Avoid double-send when just transitioned to publish
     if ( $post_before && $post_before->post_status !== 'publish' ) return;
 
-    $built = init_plugin_suite_pulse_for_discord_build_payload( $post_ID, 'update' );
-    if ( ! $built ) return;
-
-    list( $payload, $opts ) = $built;
-    init_plugin_suite_pulse_for_discord_dispatch_and_log( $post_after, 'update', $payload, $opts );
+    init_plugin_suite_pulse_for_discord_notify_post( $post_after, 'update' );
 }
 add_action( 'post_updated', 'init_plugin_suite_pulse_for_discord_on_update', 10, 3 );
 

@@ -1,14 +1,14 @@
 === Init Pulse For Discord – Webhooks, Roles, Instant ===
 Contributors: brokensmile.2103
-Tags: discord, webhook, notifications, publish, automation
+Tags: discord, webhook, notifications, woocommerce, automation
 Requires at least: 5.5
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.5
+Stable tag: 1.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Send WordPress post notifications to Discord via webhooks — role mentions, custom post types, and rich embeds.
+Send WordPress posts and WooCommerce store events to Discord via webhooks — role mentions, custom post types, and rich embeds.
 
 == Description ==
 
@@ -21,6 +21,7 @@ GitHub repository: [https://github.com/brokensmile2103/init-pulse-for-discord](h
 Perfect for:
 
 - Blog / community announcements  
+- WooCommerce stores (new orders, refunds, stock alerts, reviews)  
 - Internal editorial workflow  
 - Discord-driven audiences  
 
@@ -67,6 +68,18 @@ Key design goals:
 - No action removals — plays well with all other plugins
 - Compact, modern codebase
 - **Hot Post Milestones** *(optional, requires [Init View Count](https://wordpress.org/plugins/init-view-count/))* — automatically notify Discord when a post's total view count crosses a configured threshold (e.g. 1,000 / 10,000 / 100,000 views), with its own message template and `{views}`, `{views_short}`, `{milestone}` placeholders. Each milestone is sent once per post. Gracefully inactive (with a link to install it) when Init View Count isn't active — no errors, no broken settings.
+- **WooCommerce integration** *(optional, requires [WooCommerce](https://wordpress.org/plugins/woocommerce/))* — a dedicated webhook (own Username/Avatar, falls back to the global one) and its own settings section for store events:
+  - **New orders** — once paid or on hold, with a minimum order total filter, and a **high-value order** highlight (gold embed + its own role mention)
+  - **Order status changes** — pick which statuses to notify (completed, cancelled, failed…)
+  - **Refunds** — full and partial, with amount and reason
+  - **Stock alerts** — low stock, out of stock, back in stock (each sent once, no spam)
+  - **Product reviews** — approved reviews with star rating and verified-owner badge
+  - Product publish/update notifications gain `{price}`, `{regular_price}`, `{sale_price}`, `{sku}`, `{stock_status}`, `{stock_quantity}`, `{product_categories}`, `{product_tags}` placeholders and Price/Stock/SKU embed fields, and can be routed to the WooCommerce webhook
+  - Role IDs and per-term webhooks on **Product categories** and **Product tags**
+  - **Privacy-first**: customer emails, phone numbers and street addresses are never sent; last names are shortened by default ("John D.")
+  - **Checkout is never slowed down**: events are sent in the background via Action Scheduler (bundled with WooCommerce)
+  - Compatible with **HPOS** (High-Performance Order Storage) and the Cart/Checkout blocks
+  - When WooCommerce isn't active, the section is shown dimmed and disabled — nothing breaks, and saved values are kept
 
 == Usage ==
 
@@ -90,6 +103,7 @@ Available fields:
 | Notify on View Milestones | Enable Discord alerts when a post's view count crosses a threshold (requires Init View Count) |
 | View Milestones | Comma-separated view counts (e.g. `1000, 5000, 10000`) |
 | Milestone Message Template | Separate template for milestone alerts, with `{views}`, `{views_short}`, `{milestone}` placeholders |
+| WooCommerce section | Dedicated webhook, events, statuses, order thresholds, product options, privacy and one template per store event (requires WooCommerce) |
 
 The settings screen also shows a **Delivery Log** with the outcome of your most recent notifications.
 
@@ -111,6 +125,29 @@ Params: `array $payload`, `int $post_id`, `string $context`
 `init_plugin_suite_pulse_for_discord_milestone_payload`  
 Modify the webhook payload for a milestone notification before sending.  
 Params: `array $payload`, `int $post_id`, `int $views`, `int $milestone`
+
+`init_plugin_suite_pulse_for_discord_wc_payload`  
+Modify the payload of a WooCommerce notification before sending.  
+Params: `array $payload`, `string $event` (`new_order`, `status`, `refund`, `low_stock`, `out_of_stock`, `back_in_stock`, `review`), `int $object_id`, `array $extra`
+
+`init_plugin_suite_pulse_for_discord_wc_order_placeholders`  
+Add or change placeholders of WooCommerce order templates.  
+Params: `array $placeholders`, `WC_Order $order`, `array $extra`
+
+`init_plugin_suite_pulse_for_discord_wc_new_order_statuses`  
+Order statuses that count as a "new order" (default: `processing`, `on-hold`, `completed`).
+
+`init_plugin_suite_pulse_for_discord_placeholders`  
+Add placeholders to the publish/update post template. Params: `array $placeholders`, `WP_Post $post`
+
+`init_plugin_suite_pulse_for_discord_webhook_targets`  
+Change the webhook destinations resolved for a post. Params: `array $targets`, `int $post_id`, `array $opts`
+
+`init_plugin_suite_pulse_for_discord_taxonomies`  
+Taxonomies that get Role ID / per-term webhook fields (default: `category`, `post_tag`; plus `product_cat`, `product_tag` with WooCommerce).
+
+`init_plugin_suite_pulse_for_discord_defer_dispatch`  
+Return `true` to send a post's publish/update notification at the end of the request instead of immediately. Params: `bool $defer`, `WP_Post $post`, `string $context`
 
 Example:
 
@@ -165,7 +202,40 @@ It's an optional feature that sends a Discord alert when a post's total view cou
 = I installed Init View Count after configuring milestones — do I need to re-save settings? =  
 No. The connection is checked automatically on every page load, so milestone notifications start working as soon as Init View Count is active — no re-save needed.
 
+= Does it work with WooCommerce? =  
+Yes. Go to **Settings → Init Pulse For Discord → WooCommerce**, enable the section, optionally paste a dedicated webhook for your store channel, and pick the events you want: new orders, status changes, refunds, stock alerts and reviews. Product publish/update notifications also get price, SKU and stock details. If WooCommerce is not installed, the section stays dimmed and disabled.
+
+= Will WooCommerce notifications slow down checkout? =  
+No. By default, store events are queued and sent in the background through Action Scheduler, which ships with WooCommerce. You can turn this off in the WooCommerce section if you prefer immediate delivery.
+
+= What customer data is sent to Discord? =  
+Only what your templates use: order number, totals, items, payment/shipping method, city and country, and the customer's first name with a shortened last name (configurable). Email addresses, phone numbers and street addresses are never sent.
+
+= Is it compatible with HPOS (High-Performance Order Storage)? =  
+Yes. Orders are only accessed through the WooCommerce CRUD API, and compatibility with HPOS and the Cart/Checkout blocks is declared.
+
+== External services ==
+
+This plugin sends data to **Discord** (https://discord.com) through the webhook URL(s) you configure, which is the whole purpose of the plugin. Nothing is sent until you enter a webhook URL and enable notifications.
+
+* **What is sent and when:** when a tracked post is published/updated or reaches a view milestone, its title, link, excerpt, author, terms and featured image URL (as used by your template). When the WooCommerce section is enabled and a store event happens (order, status change, refund, stock change, approved review), the order/product details used by your templates — never customer email addresses, phone numbers or street addresses.
+* **Service provider:** Discord Inc. — [Terms of Service](https://discord.com/terms), [Privacy Policy](https://discord.com/privacy).
+
 == Changelog ==
+
+= 1.6 – December 4, 2026 =
+* Added: **WooCommerce integration** — its own settings section with a dedicated webhook (own Username/Avatar, embed color and role mention; falls back to the global webhook/identity when left blank) and a "Send Test Message" button.
+* Added: Store events — **new orders** (minimum order total filter, **high-value order** highlight with its own role), **order status changes** (selectable statuses), **refunds** (full/partial), **low stock / out of stock / back in stock**, and **approved product reviews** — each with its own message template and placeholders.
+* Added: Product publish/update notifications now support `{price}`, `{regular_price}`, `{sale_price}`, `{sku}`, `{stock_status}`, `{stock_quantity}`, `{product_categories}`, `{product_tags}`, Price/Stock/SKU embed fields, and optional routing to the WooCommerce webhook.
+* Added: Discord Role ID and per-term webhook fields on **Product categories** and **Product tags**.
+* Added: Background delivery of store events through Action Scheduler (on by default), so checkout is never slowed down.
+* Added: Privacy defaults — customer last names are shortened, and emails, phones and street addresses are never sent.
+* Added: HPOS and Cart/Checkout blocks compatibility declarations.
+* Added: When WooCommerce isn't active, the section is dimmed (and disabled) with a notice; previously saved values are preserved.
+* Fixed: Product publish/update notifications are now sent once WooCommerce has finished saving the product (correct price/SKU/stock, and no duplicate publish + update message from the same save).
+* Added: Developer filters `init_plugin_suite_pulse_for_discord_wc_payload`, `..._wc_order_placeholders`, `..._wc_new_order_statuses`, `..._placeholders`, `..._webhook_targets`, `..._taxonomies`, `..._defer_dispatch`.
+* Improved: Uninstall now also removes per-term webhook meta, the per-post opt-out flag and all WooCommerce data; "External services" section added to this readme.
+* No breaking changes — sites without WooCommerce behave exactly as before.
 
 = 1.5 – September 14, 2026 =
 * Added: **Per-post "Do not send to Discord"** checkbox — opt an individual post out of every Discord notification (publish/update, and any future Hot Post Milestones alerts) for that post only.

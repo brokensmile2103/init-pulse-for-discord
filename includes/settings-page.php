@@ -136,65 +136,75 @@ add_action( 'admin_enqueue_scripts', function ( $hook ) {
         'i18n'    => array(
             'sending' => __( 'Sending…', 'init-pulse-for-discord' ),
             'send'    => __( 'Send Test Message', 'init-pulse-for-discord' ),
+            'failed'  => __( 'Request failed. Please try again.', 'init-pulse-for-discord' ),
         ),
     ) );
 
     $inline_js = <<<'JS'
 document.addEventListener( 'DOMContentLoaded', function () {
-	var btn = document.getElementById( 'init-pulse-for-discord-test-btn' );
-	if ( ! btn ) {
-		return;
-	}
-	var result = document.getElementById( 'init-pulse-for-discord-test-result' );
-
-	btn.addEventListener( 'click', function ( event ) {
-		event.preventDefault();
-
-		var webhookEl  = document.getElementById( 'init_plugin_suite_pulse_for_discord_webhook_url' );
-		var usernameEl = document.getElementById( 'init_plugin_suite_pulse_for_discord_username' );
-		var avatarEl   = document.getElementById( 'init_plugin_suite_pulse_for_discord_avatar' );
-		var richEl     = document.getElementById( 'init_plugin_suite_pulse_for_discord_enable_rich_embed' );
-		var colorEl    = document.getElementById( 'init_plugin_suite_pulse_for_discord_embed_color' );
-
-		var params = new URLSearchParams();
-		params.append( 'action', 'init_plugin_suite_pulse_for_discord_test' );
-		params.append( 'nonce', initPulseForDiscord.nonce );
-		params.append( 'webhook', webhookEl ? webhookEl.value : '' );
-		params.append( 'username', usernameEl ? usernameEl.value : '' );
-		params.append( 'avatar', avatarEl ? avatarEl.value : '' );
-		params.append( 'rich', richEl && richEl.checked ? '1' : '0' );
-		params.append( 'color', colorEl ? colorEl.value : '#5865F2' );
-
-		btn.disabled = true;
-		var originalLabel = btn.textContent;
-		btn.textContent = initPulseForDiscord.i18n.sending;
-		if ( result ) {
-			result.textContent = '';
+	// Return the value of the first non-empty field among a comma-separated list of IDs.
+	function firstValue( ids ) {
+		var list = ( ids || '' ).split( ',' );
+		for ( var i = 0; i < list.length; i++ ) {
+			var el = document.getElementById( list[ i ].trim() );
+			if ( el && el.value ) {
+				return el.value;
+			}
 		}
+		return '';
+	}
 
-		fetch( initPulseForDiscord.ajaxUrl, {
-			method: 'POST',
-			credentials: 'same-origin',
-			headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-			body: params.toString()
-		} )
-			.then( function ( response ) { return response.json(); } )
-			.then( function ( data ) {
-				if ( ! result ) {
-					return;
-				}
-				result.textContent = data && data.data && data.data.message ? data.data.message : '';
-				result.style.color = data && data.success ? '#0a7d2c' : '#b32d2e';
+	var buttons = document.querySelectorAll( '.init-pulse-for-discord-test-btn' );
+
+	Array.prototype.forEach.call( buttons, function ( btn ) {
+		btn.addEventListener( 'click', function ( event ) {
+			event.preventDefault();
+
+			var result = document.getElementById( btn.getAttribute( 'data-result' ) );
+			var richEl = document.getElementById( 'init_plugin_suite_pulse_for_discord_enable_rich_embed' );
+
+			var params = new URLSearchParams();
+			params.append( 'action', 'init_plugin_suite_pulse_for_discord_test' );
+			params.append( 'nonce', initPulseForDiscord.nonce );
+			params.append( 'context', btn.getAttribute( 'data-context' ) || 'general' );
+			params.append( 'webhook', firstValue( btn.getAttribute( 'data-webhook' ) ) );
+			params.append( 'username', firstValue( btn.getAttribute( 'data-username' ) ) );
+			params.append( 'avatar', firstValue( btn.getAttribute( 'data-avatar' ) ) );
+			params.append( 'rich', richEl && richEl.checked ? '1' : '0' );
+			params.append( 'color', firstValue( btn.getAttribute( 'data-color' ) ) || '#5865F2' );
+
+			btn.disabled = true;
+			var originalLabel = btn.textContent;
+			btn.textContent = initPulseForDiscord.i18n.sending;
+			if ( result ) {
+				result.textContent = '';
+			}
+
+			fetch( initPulseForDiscord.ajaxUrl, {
+				method: 'POST',
+				credentials: 'same-origin',
+				headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+				body: params.toString()
 			} )
-			.catch( function () {
-				if ( result ) {
-					result.textContent = initPulseForDiscord.i18n.send;
-				}
-			} )
-			.finally( function () {
-				btn.disabled = false;
-				btn.textContent = originalLabel;
-			} );
+				.then( function ( response ) { return response.json(); } )
+				.then( function ( data ) {
+					if ( ! result ) {
+						return;
+					}
+					result.textContent = data && data.data && data.data.message ? data.data.message : '';
+					result.style.color = data && data.success ? '#0a7d2c' : '#b32d2e';
+				} )
+				.catch( function () {
+					if ( result ) {
+						result.textContent = initPulseForDiscord.i18n.failed;
+						result.style.color = '#b32d2e';
+					}
+				} )
+				.finally( function () {
+					btn.disabled = false;
+					btn.textContent = originalLabel;
+				} );
+		} );
 	} );
 } );
 JS;
@@ -415,7 +425,13 @@ function init_plugin_suite_pulse_for_discord_render_settings_page() {
                                id="init_plugin_suite_pulse_for_discord_webhook_url"
                                value="<?php echo esc_attr( $webhook ); ?>"
                                placeholder="https://discord.com/api/webhooks/XXX/YYY" />
-                        <button type="button" class="button" id="init-pulse-for-discord-test-btn">
+                        <button type="button" class="button init-pulse-for-discord-test-btn" id="init-pulse-for-discord-test-btn"
+                                data-context="general"
+                                data-webhook="init_plugin_suite_pulse_for_discord_webhook_url"
+                                data-username="init_plugin_suite_pulse_for_discord_username"
+                                data-avatar="init_plugin_suite_pulse_for_discord_avatar"
+                                data-color="init_plugin_suite_pulse_for_discord_embed_color"
+                                data-result="init-pulse-for-discord-test-result">
                             <?php esc_html_e( 'Send Test Message', 'init-pulse-for-discord' ); ?>
                         </button>
                         <p class="description"><?php esc_html_e( 'Paste the full webhook URL from your Discord channel.', 'init-pulse-for-discord' ); ?></p>
@@ -529,6 +545,12 @@ function init_plugin_suite_pulse_for_discord_render_settings_page() {
                         </p>
                     </td>
                 </tr>
+
+                <?php
+                // WooCommerce section (includes/woocommerce.php) — dimmed &
+                // disabled until WooCommerce is active.
+                init_plugin_suite_pulse_for_discord_wc_render_settings_rows();
+                ?>
 
                 <tr class="idh-dependent"><th colspan="2"><h2><?php esc_html_e( 'Reliability & Safety', 'init-pulse-for-discord' ); ?></h2></th></tr>
 
