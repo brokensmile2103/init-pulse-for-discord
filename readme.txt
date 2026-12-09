@@ -4,7 +4,7 @@ Tags: discord, webhook, notifications, woocommerce, automation
 Requires at least: 5.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.6
+Stable tag: 1.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -222,6 +222,12 @@ This plugin sends data to **Discord** (https://discord.com) through the webhook 
 * **Service provider:** Discord Inc. — [Terms of Service](https://discord.com/terms), [Privacy Policy](https://discord.com/privacy).
 
 == Changelog ==
+
+= 1.7 – December 9, 2026 =
+* Fixed: **Featured image missing from Discord notifications** on some sites. Publish/update notifications were built the moment the post status changed — before the featured image was saved when a post is published through the block editor in a single save, or created by an importer/auto-post plugin. The embed was then sent without an image. Notifications are now sent at the end of the request, once the featured image, terms and meta have been saved.
+* Fixed: **Duplicate Discord messages when publishing or updating from the block editor** with "Notify on post update" enabled. The block editor saves a post through the REST API and then sends a second request to save classic meta boxes, which was treated as an extra update. That follow-up request is now ignored; the Classic Editor was never affected.
+* Changed: The `init_plugin_suite_pulse_for_discord_defer_dispatch` filter now defaults to `true` for all post types (previously only integrations such as WooCommerce enabled it). Return `false` from it to restore immediate dispatch.
+* No breaking changes — notification content, templates and routing are unchanged.
 
 = 1.6 – December 4, 2026 =
 * Added: **WooCommerce integration** — its own settings section with a dedicated webhook (own Username/Avatar, embed color and role mention; falls back to the global webhook/identity when left blank) and a "Send Test Message" button.

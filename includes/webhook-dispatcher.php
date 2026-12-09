@@ -397,7 +397,11 @@ function init_plugin_suite_pulse_for_discord_dispatch_and_log( $post, $context, 
  * @param string  $context 'publish' or 'update'.
  */
 function init_plugin_suite_pulse_for_discord_notify_post( $post, $context ) {
-    if ( apply_filters( 'init_plugin_suite_pulse_for_discord_defer_dispatch', false, $post, $context ) ) {
+    // Defer by default: the featured image (_thumbnail_id), terms and meta are
+    // often saved AFTER the status change (block editor REST save, importers,
+    // auto-post plugins), so building the payload now can miss the image.
+    // Sites that really want immediate dispatch can return false from this filter.
+    if ( apply_filters( 'init_plugin_suite_pulse_for_discord_defer_dispatch', true, $post, $context ) ) {
         init_plugin_suite_pulse_for_discord_defer_post( $post->ID, $context );
         return;
     }
@@ -485,6 +489,13 @@ function init_plugin_suite_pulse_for_discord_on_update( $post_ID, $post_after, $
 
     // Respect user option
     if ( get_option( 'init_plugin_suite_pulse_for_discord_notify_post_update', '0' ) !== '1' ) return;
+
+    // The block editor saves through the REST API and then, when the post has
+    // any classic meta box (this plugin's own, SEO plugins, ...), fires a second
+    // "meta-box-loader" request that re-saves the same post. The REST save has
+    // already notified, so this second pass would send a duplicate message.
+    // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only flag, nothing is processed.
+    if ( isset( $_REQUEST['meta-box-loader'] ) ) return;
 
     // Avoid double-send when just transitioned to publish
     if ( $post_before && $post_before->post_status !== 'publish' ) return;

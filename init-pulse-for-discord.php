@@ -3,7 +3,7 @@
  * Plugin Name: Init Pulse For Discord
  * Plugin URI: https://inithtml.com/plugin/init-pulse-for-discord/
  * Description: Send notifications to Discord via webhooks. Custom post types, rich embeds, per-category/tag webhooks, per-post opt-out, test messages, delivery log, hot-post milestone alerts, and WooCommerce store events (orders, refunds, stock, reviews).
- * Version: 1.6
+ * Version: 1.7
  * Author: Init HTML
  * Author URI: https://inithtml.com/
  * Text Domain: init-pulse-for-discord
@@ -18,7 +18,7 @@
 defined('ABSPATH') || exit;
 
 // ===== CONSTANTS ===== //
-define( 'INIT_PLUGIN_SUITE_PULSE_FOR_DISCORD_VERSION',      '1.6' );
+define( 'INIT_PLUGIN_SUITE_PULSE_FOR_DISCORD_VERSION',      '1.7' );
 define( 'INIT_PLUGIN_SUITE_PULSE_FOR_DISCORD_SLUG',         'init-pulse-for-discord' );
 define( 'INIT_PLUGIN_SUITE_PULSE_FOR_DISCORD_OPTION',       'init_plugin_suite_pulse_for_discord_settings' );
 
