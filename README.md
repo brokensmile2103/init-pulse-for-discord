@@ -2,9 +2,9 @@
 
 > Send WordPress posts and WooCommerce store events directly to Discord — fast, minimal, and role-aware.
 
-**Automatic alerts. Role mentions. Per-category webhooks. Hot-post milestones. WooCommerce events. Zero bloat.**
+**Automatic alerts. Role mentions. Per-category webhooks. Hot-post milestones. WooCommerce events. Admin alerts. Zero bloat.**
 
-[![Version](https://img.shields.io/badge/stable-v1.7-blue.svg)](https://wordpress.org/plugins/init-pulse-for-discord/)
+[![Version](https://img.shields.io/badge/stable-v1.8-blue.svg)](https://wordpress.org/plugins/init-pulse-for-discord/)
 [![License](https://img.shields.io/badge/license-GPLv2-blue.svg)](https://www.gnu.org/licenses/gpl-2.0.html)
 ![Made with ❤️ in HCMC](https://img.shields.io/badge/Made%20with-%E2%9D%A4%EF%B8%8F%20in%20HCMC-blue)
 
@@ -21,6 +21,7 @@
 - Markdown-ready message templates  
 - Optional **Hot Post Milestones** alerts when a post crosses a view-count threshold (via [Init View Count](https://wordpress.org/plugins/init-view-count/))
 - Optional **WooCommerce integration** — new orders, status changes, refunds, stock alerts and product reviews, on a dedicated webhook (via [WooCommerce](https://wordpress.org/plugins/woocommerce/))
+- Optional **Admin Alerts** — site-administration events (comments, sign-ups, password changes, updates, fatal errors…) on a separate, private webhook
 
 Perfect for blogs, communities, editorial teams, online stores, or any WordPress site connected to a Discord audience.
 
@@ -46,6 +47,8 @@ Perfect for blogs, communities, editorial teams, online stores, or any WordPress
   → Automatically notify Discord when a post's total view count crosses a threshold you configure (e.g. 1,000 / 10,000 / 100,000 views), with its own message template. Each milestone is sent once per post, and respects the same per-category/tag webhook routing as publish/update notifications. If Init View Count isn't active, the setting simply stays dormant — no errors, nothing else affected — and starts working the moment it's installed, no re-save needed.
 - **WooCommerce integration** *(optional, requires [WooCommerce](https://wordpress.org/plugins/woocommerce/))*  
   → A dedicated webhook and settings section for store events — new orders, order status changes, refunds, low/out-of/back-in stock, and approved product reviews — each with its own template. Sent in the background so checkout is never slowed down. HPOS-compatible. When WooCommerce isn't active, the section is shown dimmed and disabled — nothing breaks, and saved values are kept. See [WooCommerce Integration](#woocommerce-integration) below.
+- **Admin Alerts**  
+  → Send the site-administration events WordPress usually emails you about — new comments, new user registrations, password changes, automatic updates, fatal errors and more — to a dedicated private webhook. Pick exactly which events you want. Never falls back to the global webhook, never sends emails, IPs or passwords, and runs in the background. See [Admin Alerts](#admin-alerts) below.
 - Customizable message template with placeholders:
   - `{title}`
   - `{title_url}`
@@ -77,6 +80,7 @@ Perfect for blogs, communities, editorial teams, online stores, or any WordPress
 6. Discord receives a clean, formatted embed (or plain-text message, if you prefer)  
 7. (Optional) With [Init View Count](https://wordpress.org/plugins/init-view-count/) active, enable **Notify on View Milestones** to also get an alert the moment a tracked post crosses a view threshold
 8. (Optional) With [WooCommerce](https://wordpress.org/plugins/woocommerce/) active, enable the **WooCommerce** section to get orders, refunds, stock and review alerts in your store channel
+9. (Optional) Enable **Admin Alerts**, paste a private webhook and tick the admin events you want to be told about
 
 No noise. No extra dependencies. Just pure webhook efficiency.
 
@@ -103,6 +107,7 @@ Available fields:
 - **View Milestones** — comma-separated view counts, e.g. `1000, 5000, 10000`  
 - **Milestone Message Template (Markdown)** — separate template with `{views}`, `{views_short}`, `{milestone}`
 - **WooCommerce** — dedicated webhook, identity, events, statuses, order thresholds, product options, privacy and one template per store event *(requires WooCommerce)*
+- **Admin Alerts** — dedicated private webhook, identity, role mention and the list of admin events to send
 
 The settings screen also shows a **Delivery Log** with the outcome of your most recent notifications.
 
@@ -160,6 +165,16 @@ An optional feature for stores — your shop team gets the events that matter in
 - **Privacy-first** — customer last names are shortened by default (`John D.`); emails, phone numbers and street addresses are never sent.
 - **Fast checkout** — store events are sent in the background through Action Scheduler (bundled with WooCommerce). Can be switched to immediate delivery.
 - **Compatible** with HPOS (High-Performance Order Storage) and the Cart/Checkout blocks.
+
+## Admin Alerts
+
+An optional feature that keeps site owners in the loop through Discord instead of the inbox — on a webhook that is separate from your public notifications.
+
+- **Dedicated webhook** with its own Username, Avatar, embed color, role mention and **Send Test Message** button. Required: admin alerts never fall back to the global webhook, so sensitive events can't leak into a community channel.
+- **Pick your events** — new comments, comments awaiting moderation, new user registrations, password changes, password reset requests, site admin email changes, automatic update results, fatal errors (recovery mode) and confirmed privacy requests. The ones core also emails the admin about are on by default.
+- **Privacy-first** — email addresses, IP addresses, passwords, reset links and recovery links are never sent. Comment text and names are escaped and can never ping `@everyone` or users.
+- **Fast** — alerts are sent in the background through WP-Cron (fatal errors are sent immediately), and appear in the Delivery Log.
+- **Off by default** — existing sites behave exactly as before.
 
 ## Developer Filters
 
@@ -222,6 +237,9 @@ add_filter( 'init_plugin_suite_pulse_for_discord_wc_payload', function( $payload
 | `init_plugin_suite_pulse_for_discord_placeholders` | Add placeholders to the publish/update template (`array $placeholders`, `WP_Post $post`) |
 | `init_plugin_suite_pulse_for_discord_webhook_targets` | Change the webhook destinations resolved for a post (`array $targets`, `int $post_id`, `array $opts`) |
 | `init_plugin_suite_pulse_for_discord_taxonomies` | Taxonomies that get Role ID / per-term webhook fields (default: `category`, `post_tag`) |
+| `init_plugin_suite_pulse_for_discord_admin_events` | Add, remove or relabel the events of the Admin Alerts section (`array $events`) |
+| `init_plugin_suite_pulse_for_discord_admin_item` | Modify an Admin Alert before it is queued, or return `false` to cancel it (`array $item`, `string $event`) |
+| `init_plugin_suite_pulse_for_discord_admin_payload` | Modify the final payload of an Admin Alert before sending (`array $payload`, `array $item`) |
 | `init_plugin_suite_pulse_for_discord_defer_dispatch` | Return `true` to send a post's notification at the end of the request (`bool $defer`, `WP_Post $post`, `string $context`) |
 
 ## Installation
@@ -234,6 +252,7 @@ add_filter( 'init_plugin_suite_pulse_for_discord_wc_payload', function( $payload
 6. (Optional) Give a category/tag its own Discord Webhook under Posts → Categories/Tags → Edit
 7. (Optional) Install [Init View Count](https://wordpress.org/plugins/init-view-count/) and enable **Notify on View Milestones** for hot-post alerts
 8. (Optional) With WooCommerce active, enable the **WooCommerce** section and paste a dedicated webhook for your store channel
+9. (Optional) Enable **Admin Alerts** and paste a private webhook for administration events
 
 That's it. Your Discord now receives WordPress updates instantly.
 
