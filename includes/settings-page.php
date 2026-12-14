@@ -550,6 +550,10 @@ function init_plugin_suite_pulse_for_discord_render_settings_page() {
                 // WooCommerce section (includes/woocommerce.php) — dimmed &
                 // disabled until WooCommerce is active.
                 init_plugin_suite_pulse_for_discord_wc_render_settings_rows();
+
+                // Admin Alerts section (includes/admin-alerts.php) — site
+                // administration events sent to a dedicated webhook.
+                init_plugin_suite_pulse_for_discord_admin_render_settings_rows();
                 ?>
 
                 <tr class="idh-dependent"><th colspan="2"><h2><?php esc_html_e( 'Reliability & Safety', 'init-pulse-for-discord' ); ?></h2></th></tr>

@@ -1,10 +1,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Init Pulse For Discord 1.6\n"
+"Project-Id-Version: Init Pulse For Discord 1.8\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04T08:36:04+00:00\n"
-"PO-Revision-Date: 2026-12-04T08:00:00+00:00\n"
+"POT-Creation-Date: 2026-12-14T12:00:00+00:00"
+"PO-Revision-Date: 2026-12-14T12:00:00+00:00"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: vi_VN\n"
@@ -912,3 +912,297 @@ msgstr "SKU"
 #: init-pulse-for-discord.php:64
 msgid "Settings"
 msgstr "Cài đặt"
+
+#: includes/admin-alerts.php:58
+msgid "New comment"
+msgstr "Bình luận mới"
+
+#: includes/admin-alerts.php:59
+msgid "A comment, pingback or trackback is published."
+msgstr "Một bình luận, pingback hoặc trackback được đăng."
+
+#: includes/admin-alerts.php:63
+msgid "Comment awaiting moderation"
+msgstr "Bình luận chờ duyệt"
+
+#: includes/admin-alerts.php:64
+msgid "A comment is held for approval."
+msgstr "Một bình luận đang chờ được phê duyệt."
+
+#: includes/admin-alerts.php:68
+msgid "New user registration"
+msgstr "Đăng ký thành viên mới"
+
+#: includes/admin-alerts.php:69
+msgid "A user account is created (by sign-up or by an administrator)."
+msgstr "Một tài khoản được tạo (do đăng ký hoặc do quản trị viên tạo)."
+
+#: includes/admin-alerts.php:73
+msgid "Password changed"
+msgstr "Đã đổi mật khẩu"
+
+#: includes/admin-alerts.php:74
+msgid "A user changes their password, or sets a new one with a reset link."
+msgstr "Một người dùng đổi mật khẩu, hoặc đặt mật khẩu mới bằng liên kết đặt lại."
+
+#: includes/admin-alerts.php:78
+msgid "Password reset requested"
+msgstr "Yêu cầu đặt lại mật khẩu"
+
+#: includes/admin-alerts.php:79
+msgid "Someone requests a password reset link (can be noisy on busy sites)."
+msgstr "Có người yêu cầu liên kết đặt lại mật khẩu (có thể gây nhiều thông báo trên site đông người dùng)."
+
+#: includes/admin-alerts.php:83
+msgid "Site admin email changed"
+msgstr "Đã đổi email quản trị site"
+
+#: includes/admin-alerts.php:84
+msgid "The administration email address in Settings → General is changed."
+msgstr "Địa chỉ email quản trị trong Cài đặt → Chung bị thay đổi."
+
+#: includes/admin-alerts.php:88
+msgid "Automatic updates completed"
+msgstr "Đã hoàn tất cập nhật tự động"
+
+#: includes/admin-alerts.php:89
+msgid "Results of background updates for core, plugins, themes and translations."
+msgstr "Kết quả cập nhật nền cho lõi WordPress, plugin, giao diện và bản dịch."
+
+#: includes/admin-alerts.php:93
+msgid "Fatal error (recovery mode)"
+msgstr "Lỗi nghiêm trọng (chế độ khôi phục)"
+
+#: includes/admin-alerts.php:94
+msgid "WordPress detects a fatal error and sends its recovery mode email."
+msgstr "WordPress phát hiện lỗi nghiêm trọng và gửi email chế độ khôi phục."
+
+#: includes/admin-alerts.php:98
+msgid "Privacy request confirmed"
+msgstr "Đã xác nhận yêu cầu quyền riêng tư"
+
+#: includes/admin-alerts.php:99
+msgid "A user confirms a personal data export or erasure request."
+msgstr "Một người dùng xác nhận yêu cầu xuất hoặc xóa dữ liệu cá nhân."
+
+#: includes/admin-alerts.php:287
+msgid "Admin Alerts"
+msgstr "Cảnh báo quản trị"
+
+#: includes/admin-alerts.php:292
+msgid "Send site-administration events — the ones WordPress usually emails you about — to a private Discord channel. Admin alerts are only ever sent to the dedicated webhook below and never fall back to the global webhook, so sensitive events cannot leak into a public channel."
+msgstr "Gửi các sự kiện quản trị site — những sự kiện WordPress thường gửi email cho bạn — đến một kênh Discord riêng tư. Cảnh báo quản trị chỉ được gửi đến webhook riêng bên dưới và không bao giờ dùng webhook chung, nên các sự kiện nhạy cảm sẽ không bị lộ ra kênh công khai."
+
+#: includes/admin-alerts.php:298
+msgid "Enable Admin Alerts"
+msgstr "Bật cảnh báo quản trị"
+
+#: includes/admin-alerts.php:305
+msgid "Send the selected admin events to the Admin Webhook below."
+msgstr "Gửi các sự kiện quản trị đã chọn đến Webhook quản trị bên dưới."
+
+#: includes/admin-alerts.php:312
+msgid "Admin Webhook URL"
+msgstr "URL Webhook quản trị"
+
+#: includes/admin-alerts.php:328
+msgid "A private channel only administrators can read. Required — there is no fallback to the global webhook."
+msgstr "Một kênh riêng tư mà chỉ quản trị viên đọc được. Bắt buộc — không có cơ chế dự phòng sang webhook chung."
+
+#: includes/admin-alerts.php:340
+msgid "e.g. Admin Bot"
+msgstr "VD: Admin Bot"
+
+#: includes/admin-alerts.php:359
+msgid "Default accent color. Fatal errors and failed updates are always shown in red, successful updates in green."
+msgstr "Màu nhấn mặc định. Lỗi nghiêm trọng và cập nhật thất bại luôn hiển thị màu đỏ, cập nhật thành công màu xanh lá."
+
+#: includes/admin-alerts.php:371
+msgid "Optional. Discord role mentioned on every admin alert (e.g. your admin team)."
+msgstr "Tùy chọn. Role Discord được nhắc trong mọi cảnh báo quản trị (VD: đội quản trị của bạn)."
+
+#: includes/admin-alerts.php:376
+msgid "Admin Events"
+msgstr "Sự kiện quản trị"
+
+#: includes/admin-alerts.php:390
+msgid "Choose which events are sent to the Admin Webhook."
+msgstr "Chọn những sự kiện sẽ được gửi đến Webhook quản trị."
+
+#: includes/admin-alerts.php:402
+msgid "Send admin alerts in the background (recommended)"
+msgstr "Gửi cảnh báo quản trị ở chế độ nền (khuyên dùng)"
+
+#: includes/admin-alerts.php:404
+msgid "Email addresses, IP addresses, passwords and reset links are never sent to Discord. Background sending uses WP-Cron, so visitors commenting or registering are never slowed down. Fatal errors are always sent immediately."
+msgstr "Địa chỉ email, địa chỉ IP, mật khẩu và liên kết đặt lại không bao giờ được gửi đến Discord. Gửi nền dùng WP-Cron nên khách bình luận hay đăng ký không bị chậm. Lỗi nghiêm trọng luôn được gửi ngay lập tức."
+
+#: includes/admin-alerts.php:447
+msgid "None"
+msgstr "Không có"
+
+#: includes/admin-alerts.php:460
+msgid "System (no logged-in user)"
+msgstr "Hệ thống (không có người dùng đăng nhập)"
+
+#: includes/admin-alerts.php:463
+msgid "The user themselves"
+msgstr "Chính người dùng đó"
+
+#: includes/admin-alerts.php:468
+msgid "Unknown"
+msgstr "Không rõ"
+
+#: includes/admin-alerts.php:724
+msgid "comment"
+msgstr "bình luận"
+
+#. translators: %s: comment type (comment, pingback or trackback).
+#: includes/admin-alerts.php:730
+#, php-format
+msgid "New %s"
+msgstr "%s mới"
+
+#. translators: %s: comment type (comment, pingback or trackback).
+#: includes/admin-alerts.php:734
+#, php-format
+msgid "Awaiting moderation: %s"
+msgstr "Chờ duyệt: %s"
+
+#: includes/admin-alerts.php:744
+msgid "Author"
+msgstr "Tác giả"
+
+#: includes/admin-alerts.php:749
+msgid "Post"
+msgstr "Bài viết"
+
+#. translators: %s: username.
+#: includes/admin-alerts.php:793
+#, php-format
+msgid "**%s** has just registered."
+msgstr "**%s** vừa đăng ký."
+
+#: includes/admin-alerts.php:796
+msgid "Username"
+msgstr "Tên đăng nhập"
+
+#: includes/admin-alerts.php:801
+msgid "Role"
+msgstr "Vai trò"
+
+#: includes/admin-alerts.php:806
+msgid "Created by"
+msgstr "Tạo bởi"
+
+#: includes/admin-alerts.php:807
+msgid "Self-registration"
+msgstr "Tự đăng ký"
+
+#. translators: %s: username.
+#: includes/admin-alerts.php:829
+#, php-format
+msgid "The password of **%s** was changed."
+msgstr "Mật khẩu của **%s** đã được thay đổi."
+
+#: includes/admin-alerts.php:837
+msgid "Via"
+msgstr "Qua"
+
+#: includes/admin-alerts.php:842
+msgid "Changed by"
+msgstr "Thay đổi bởi"
+
+#: includes/admin-alerts.php:862
+msgid "Reset link"
+msgstr "Liên kết đặt lại"
+
+#: includes/admin-alerts.php:883
+msgid "Profile update"
+msgstr "Cập nhật hồ sơ"
+
+#. translators: %s: username.
+#: includes/admin-alerts.php:903
+#, php-format
+msgid "A password reset link was requested for **%s**."
+msgstr "Có yêu cầu liên kết đặt lại mật khẩu cho **%s**."
+
+#: includes/admin-alerts.php:926
+msgid "The administration email address of the site was changed."
+msgstr "Địa chỉ email quản trị của site đã bị thay đổi."
+
+#: includes/admin-alerts.php:955
+msgid "WordPress"
+msgstr "WordPress"
+
+#: includes/admin-alerts.php:956
+msgid "Plugins"
+msgstr "Plugin"
+
+#: includes/admin-alerts.php:957
+msgid "Themes"
+msgstr "Giao diện"
+
+#: includes/admin-alerts.php:958
+msgid "Translations"
+msgstr "Bản dịch"
+
+#. translators: %s: update type (WordPress, Plugins, Themes or Translations).
+#: includes/admin-alerts.php:994
+#, php-format
+msgid "%s — updated"
+msgstr "%s — đã cập nhật"
+
+#. translators: %s: update type (WordPress, Plugins, Themes or Translations).
+#: includes/admin-alerts.php:1001
+#, php-format
+msgid "%s — failed"
+msgstr "%s — thất bại"
+
+#: includes/admin-alerts.php:1013
+msgid "Automatic updates: some failed"
+msgstr "Cập nhật tự động: một số thất bại"
+
+#. translators: 1: number of successful updates, 2: number of failed updates.
+#: includes/admin-alerts.php:1016
+#, php-format
+msgid "%1$d succeeded, %2$d failed."
+msgstr "%1$d thành công, %2$d thất bại."
+
+#: includes/admin-alerts.php:1055
+msgid "Location"
+msgstr "Vị trí"
+
+#: includes/admin-alerts.php:1063
+msgid "🚨 Fatal error detected"
+msgstr "🚨 Phát hiện lỗi nghiêm trọng"
+
+#: includes/admin-alerts.php:1064
+msgid "WordPress hit a fatal error and sent the recovery mode email to the site administrator."
+msgstr "WordPress gặp lỗi nghiêm trọng và đã gửi email chế độ khôi phục cho quản trị viên site."
+
+#: includes/admin-alerts.php:1097
+msgid "Data export request confirmed"
+msgstr "Đã xác nhận yêu cầu xuất dữ liệu"
+
+#: includes/admin-alerts.php:1097
+msgid "Data erasure request confirmed"
+msgstr "Đã xác nhận yêu cầu xóa dữ liệu"
+
+#: includes/admin-alerts.php:1098
+msgid "A user confirmed a privacy request. Review it in the admin area."
+msgstr "Một người dùng đã xác nhận yêu cầu quyền riêng tư. Hãy xem xét trong khu vực quản trị."
+
+#: includes/admin-alerts.php:1101
+msgid "Request ID"
+msgstr "ID yêu cầu"
+
+#: includes/ajax-test.php:46
+msgid "Test message (Admin alerts)"
+msgstr "Tin nhắn thử (Cảnh báo quản trị)"
+
+#. translators: %s: site name.
+#: includes/ajax-test.php:48
+#, php-format
+msgid "Admin alerts of %s will be delivered to this channel."
+msgstr "Cảnh báo quản trị của %s sẽ được gửi đến kênh này."

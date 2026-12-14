@@ -4,7 +4,7 @@ Tags: discord, webhook, notifications, woocommerce, automation
 Requires at least: 5.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.7
+Stable tag: 1.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -80,6 +80,17 @@ Key design goals:
   - **Checkout is never slowed down**: events are sent in the background via Action Scheduler (bundled with WooCommerce)
   - Compatible with **HPOS** (High-Performance Order Storage) and the Cart/Checkout blocks
   - When WooCommerce isn't active, the section is shown dimmed and disabled — nothing breaks, and saved values are kept
+- **Admin Alerts** — site-administration events (the ones WordPress usually emails you about) sent to a **dedicated, private webhook**, with a checklist to choose exactly which ones you want:
+  - **New comments** and **comments awaiting moderation** (including pingbacks and trackbacks)
+  - **New user registrations**
+  - **Password changed** (profile screen, admin, or reset link) and **password reset requested**
+  - **Site admin email changed**
+  - **Automatic updates completed** — core, plugins, themes and translations, with failures highlighted
+  - **Fatal errors** — alerts you when WordPress sends its recovery mode email
+  - **Privacy requests confirmed** — personal data export / erasure
+  - **Never falls back to the global webhook**, so sensitive events can't leak into a public channel; email addresses, IP addresses, passwords and reset/recovery links are never sent
+  - Untrusted text (comments, names) is escaped and can never ping `@everyone` or users — only your configured role is mentioned
+  - Sent in the background through WP-Cron by default, so visitors commenting or registering are never slowed down
 
 == Usage ==
 
@@ -104,6 +115,7 @@ Available fields:
 | View Milestones | Comma-separated view counts (e.g. `1000, 5000, 10000`) |
 | Milestone Message Template | Separate template for milestone alerts, with `{views}`, `{views_short}`, `{milestone}` placeholders |
 | WooCommerce section | Dedicated webhook, events, statuses, order thresholds, product options, privacy and one template per store event (requires WooCommerce) |
+| Admin Alerts section | Dedicated private webhook, username/avatar, color, role mention and the list of admin events to send (comments, sign-ups, passwords, updates, fatal errors…) |
 
 The settings screen also shows a **Delivery Log** with the outcome of your most recent notifications.
 
@@ -137,6 +149,15 @@ Params: `array $placeholders`, `WC_Order $order`, `array $extra`
 `init_plugin_suite_pulse_for_discord_wc_new_order_statuses`  
 Order statuses that count as a "new order" (default: `processing`, `on-hold`, `completed`).
 
+`init_plugin_suite_pulse_for_discord_admin_events`  
+Add, remove or relabel the events listed in the Admin Alerts section. Params: `array $events` (`key => array( 'label', 'description', 'default' )`). Report a custom event with `init_plugin_suite_pulse_for_discord_admin_notify( $event, $title, $description, $fields, $url, $color )`.
+
+`init_plugin_suite_pulse_for_discord_admin_item`  
+Modify an Admin Alert before it is queued, or return `false` to cancel it. Params: `array $item`, `string $event`
+
+`init_plugin_suite_pulse_for_discord_admin_payload`  
+Modify the final webhook payload of an Admin Alert before sending. Params: `array $payload`, `array $item`
+
 `init_plugin_suite_pulse_for_discord_placeholders`  
 Add placeholders to the publish/update post template. Params: `array $placeholders`, `WP_Post $post`
 
@@ -165,9 +186,11 @@ add_filter('init_plugin_suite_pulse_for_discord_payload', function($payload) {
 
 == Screenshots ==
 
-1. Settings page with webhook + template fields
-2. Delivery Log with recent webhook delivery history
-3. Category/Tag edit screen with Role ID inputs
+1. Global settings — main webhook, identity, post types, embed style and message template
+2. WooCommerce settings — dedicated store webhook, store events, thresholds and templates
+3. Admin Alerts settings — dedicated private admin webhook and the list of admin events to send
+4. Category/Tag edit screen with Role ID and per-term webhook inputs
+5. Delivery Log with recent webhook delivery history
 
 == Frequently Asked Questions ==
 
@@ -191,6 +214,18 @@ Yes — simply leave the Role ID fields empty.
 
 = Can I stop a specific post from being sent to Discord? =  
 Yes. On the post edit screen, tick **"Do not send this post to Discord"** in the Discord Notification box before publishing. It also covers that post's future Hot Post Milestones alerts. Once a post is published, the checkbox stays available only if "Notify on post update" is enabled — otherwise there's nothing left for it to suppress.
+
+= What are Admin Alerts? =
+An optional section that sends site-administration events — new comments, new user registrations, password changes, automatic update results, fatal errors and more — to a dedicated Discord webhook. Go to **Settings → Init Pulse For Discord → Admin Alerts**, enable it, paste the webhook of a private channel and tick the events you want. Use **Send Test Message** to verify the channel.
+
+= Why don't Admin Alerts use my global webhook? =
+On purpose. These events (sign-ups, password changes, fatal errors…) are sensitive, and a global webhook is often a public or community channel. Admin Alerts are only sent to their own webhook; only the Username/Avatar fall back to the global ones.
+
+= What data do Admin Alerts send to Discord? =
+Only what is needed to recognise the event: usernames, roles, comment author name and a short excerpt, post titles, plugin/theme names and a fatal error summary. Email addresses, IP addresses, passwords, password reset links and recovery mode links are never sent. Comment text can't trigger `@everyone` or user mentions.
+
+= Are Admin Alerts sent instantly? =
+By default they are queued and sent in the background through WP-Cron, so the visitor who commented or registered never waits for Discord. You can turn this off to send immediately. Fatal errors are always sent immediately. If WP-Cron is disabled on your site (`DISABLE_WP_CRON`), make sure a real server cron calls `wp-cron.php`, or turn background sending off.
 
 = Does this plugin override or remove publish hooks? =  
 No. **It never removes actions or filters.**  
@@ -219,9 +254,21 @@ Yes. Orders are only accessed through the WooCommerce CRUD API, and compatibilit
 This plugin sends data to **Discord** (https://discord.com) through the webhook URL(s) you configure, which is the whole purpose of the plugin. Nothing is sent until you enter a webhook URL and enable notifications.
 
 * **What is sent and when:** when a tracked post is published/updated or reaches a view milestone, its title, link, excerpt, author, terms and featured image URL (as used by your template). When the WooCommerce section is enabled and a store event happens (order, status change, refund, stock change, approved review), the order/product details used by your templates — never customer email addresses, phone numbers or street addresses.
+* **Admin Alerts (optional, off by default):** when enabled, selected administration events — a new or held comment (author name and short excerpt, post title), a new user (username, role), a password change or reset request (username), automatic update results (plugin/theme names, versions), a fatal error summary, a confirmed privacy request (request ID) — are sent to the dedicated Admin Webhook. Never email addresses, IP addresses, passwords, or reset/recovery links.
 * **Service provider:** Discord Inc. — [Terms of Service](https://discord.com/terms), [Privacy Policy](https://discord.com/privacy).
 
 == Changelog ==
+
+= 1.8 – December 14, 2026 =
+* Added: **Admin Alerts** — a new settings section that sends site-administration events (the ones WordPress core usually emails you about) to a **dedicated admin webhook**, with its own Username/Avatar, embed color and role mention (falls back to the global Username/Avatar when left blank) and a "Send Test Message" button.
+* Added: Selectable admin events — **new comments**, **comments awaiting moderation**, **new user registrations**, **password changed**, **password reset requested**, **site admin email changed**, **automatic updates completed** (core, plugins, themes, translations — failures highlighted), **fatal errors** (recovery mode) and **privacy requests confirmed**.
+* Added: Sensible defaults — the events core also emails the admin about are on out of the box; "Password reset requested" and "Site admin email changed" are opt-in.
+* Added: **Privacy-first by design** — Admin Alerts never fall back to the global webhook, and email addresses, IP addresses, passwords, reset links and recovery links are never sent. Untrusted text (comments, names) is escaped and `allowed_mentions` is locked down, so it can never ping `@everyone` or users.
+* Added: Background delivery through WP-Cron (on by default), so commenting and registering are never slowed down; fatal errors are always sent immediately.
+* Added: Admin Alerts are recorded in the Delivery Log (prefixed with `[Admin]`).
+* Added: Developer filters `init_plugin_suite_pulse_for_discord_admin_events`, `..._admin_item`, `..._admin_payload`.
+* Improved: Uninstall now also removes the Admin Alerts options and any pending queued alerts; "External services" section of this readme updated.
+* No breaking changes — Admin Alerts are off by default, so existing sites behave exactly as before.
 
 = 1.7 – December 9, 2026 =
 * Fixed: **Featured image missing from Discord notifications** on some sites. Publish/update notifications were built the moment the post status changed — before the featured image was saved when a post is published through the block editor in a single save, or created by an importer/auto-post plugin. The embed was then sent without an image. Notifications are now sent at the end of the request, once the featured image, terms and meta have been saved.

@@ -7,7 +7,7 @@
  * - Term meta (Discord Role IDs)
  * - Post meta (Hot Post Milestones tracking, per-post opt-out, WooCommerce stock flags)
  * - Comment meta (WooCommerce review notification flags)
- * - Scheduled background deliveries (WooCommerce, Action Scheduler)
+ * - Scheduled background deliveries (WooCommerce via Action Scheduler, Admin Alerts via WP-Cron)
  */
 
 if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
@@ -52,6 +52,16 @@ foreach ( $init_pulse_wc_keys as $init_pulse_wc_key ) {
     $init_pulse_options[] = 'init_plugin_suite_pulse_for_discord_wc_' . $init_pulse_wc_key;
 }
 
+// Admin Alerts options (v1.8+).
+$init_pulse_admin_keys = array(
+    'enable', 'webhook_url', 'username', 'avatar', 'embed_color', 'role_id',
+    'events', 'background',
+);
+
+foreach ( $init_pulse_admin_keys as $init_pulse_admin_key ) {
+    $init_pulse_options[] = 'init_plugin_suite_pulse_for_discord_admin_' . $init_pulse_admin_key;
+}
+
 foreach ( $init_pulse_options as $init_pulse_option ) {
     delete_option( $init_pulse_option );
     delete_site_option( $init_pulse_option ); // For multisite
@@ -90,6 +100,9 @@ delete_metadata( 'post', 0, '_init_plugin_suite_pulse_for_discord_skip', '', tru
 delete_metadata( 'post', 0, '_init_pulse_wc_out_of_stock', '', true );
 delete_metadata( 'post', 0, '_init_pulse_wc_new_order_sent', '', true );
 delete_metadata( 'comment', 0, '_init_pulse_wc_review_sent', '', true );
+
+// Pending Admin Alerts queued in WP-Cron (any arguments).
+wp_unschedule_hook( 'init_plugin_suite_pulse_for_discord_admin_async' );
 
 if ( function_exists( 'as_unschedule_all_actions' ) ) {
     as_unschedule_all_actions( 'init_plugin_suite_pulse_for_discord_wc_async' );

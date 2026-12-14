@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Init Pulse For Discord 1.6\n"
+"Project-Id-Version: Init Pulse For Discord 1.8\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/init-pulse-for-discord\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-04T08:36:04+00:00\n"
+"POT-Creation-Date: 2026-12-14T12:00:00+00:00"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: init-pulse-for-discord\n"
@@ -810,4 +810,298 @@ msgstr ""
 
 #: init-pulse-for-discord.php:64
 msgid "Settings"
+msgstr ""
+
+#: includes/admin-alerts.php:58
+msgid "New comment"
+msgstr ""
+
+#: includes/admin-alerts.php:59
+msgid "A comment, pingback or trackback is published."
+msgstr ""
+
+#: includes/admin-alerts.php:63
+msgid "Comment awaiting moderation"
+msgstr ""
+
+#: includes/admin-alerts.php:64
+msgid "A comment is held for approval."
+msgstr ""
+
+#: includes/admin-alerts.php:68
+msgid "New user registration"
+msgstr ""
+
+#: includes/admin-alerts.php:69
+msgid "A user account is created (by sign-up or by an administrator)."
+msgstr ""
+
+#: includes/admin-alerts.php:73
+msgid "Password changed"
+msgstr ""
+
+#: includes/admin-alerts.php:74
+msgid "A user changes their password, or sets a new one with a reset link."
+msgstr ""
+
+#: includes/admin-alerts.php:78
+msgid "Password reset requested"
+msgstr ""
+
+#: includes/admin-alerts.php:79
+msgid "Someone requests a password reset link (can be noisy on busy sites)."
+msgstr ""
+
+#: includes/admin-alerts.php:83
+msgid "Site admin email changed"
+msgstr ""
+
+#: includes/admin-alerts.php:84
+msgid "The administration email address in Settings → General is changed."
+msgstr ""
+
+#: includes/admin-alerts.php:88
+msgid "Automatic updates completed"
+msgstr ""
+
+#: includes/admin-alerts.php:89
+msgid "Results of background updates for core, plugins, themes and translations."
+msgstr ""
+
+#: includes/admin-alerts.php:93
+msgid "Fatal error (recovery mode)"
+msgstr ""
+
+#: includes/admin-alerts.php:94
+msgid "WordPress detects a fatal error and sends its recovery mode email."
+msgstr ""
+
+#: includes/admin-alerts.php:98
+msgid "Privacy request confirmed"
+msgstr ""
+
+#: includes/admin-alerts.php:99
+msgid "A user confirms a personal data export or erasure request."
+msgstr ""
+
+#: includes/admin-alerts.php:287
+msgid "Admin Alerts"
+msgstr ""
+
+#: includes/admin-alerts.php:292
+msgid "Send site-administration events — the ones WordPress usually emails you about — to a private Discord channel. Admin alerts are only ever sent to the dedicated webhook below and never fall back to the global webhook, so sensitive events cannot leak into a public channel."
+msgstr ""
+
+#: includes/admin-alerts.php:298
+msgid "Enable Admin Alerts"
+msgstr ""
+
+#: includes/admin-alerts.php:305
+msgid "Send the selected admin events to the Admin Webhook below."
+msgstr ""
+
+#: includes/admin-alerts.php:312
+msgid "Admin Webhook URL"
+msgstr ""
+
+#: includes/admin-alerts.php:328
+msgid "A private channel only administrators can read. Required — there is no fallback to the global webhook."
+msgstr ""
+
+#: includes/admin-alerts.php:340
+msgid "e.g. Admin Bot"
+msgstr ""
+
+#: includes/admin-alerts.php:359
+msgid "Default accent color. Fatal errors and failed updates are always shown in red, successful updates in green."
+msgstr ""
+
+#: includes/admin-alerts.php:371
+msgid "Optional. Discord role mentioned on every admin alert (e.g. your admin team)."
+msgstr ""
+
+#: includes/admin-alerts.php:376
+msgid "Admin Events"
+msgstr ""
+
+#: includes/admin-alerts.php:390
+msgid "Choose which events are sent to the Admin Webhook."
+msgstr ""
+
+#: includes/admin-alerts.php:402
+msgid "Send admin alerts in the background (recommended)"
+msgstr ""
+
+#: includes/admin-alerts.php:404
+msgid "Email addresses, IP addresses, passwords and reset links are never sent to Discord. Background sending uses WP-Cron, so visitors commenting or registering are never slowed down. Fatal errors are always sent immediately."
+msgstr ""
+
+#: includes/admin-alerts.php:447
+msgid "None"
+msgstr ""
+
+#: includes/admin-alerts.php:460
+msgid "System (no logged-in user)"
+msgstr ""
+
+#: includes/admin-alerts.php:463
+msgid "The user themselves"
+msgstr ""
+
+#: includes/admin-alerts.php:468
+msgid "Unknown"
+msgstr ""
+
+#: includes/admin-alerts.php:724
+msgid "comment"
+msgstr ""
+
+#. translators: %s: comment type (comment, pingback or trackback).
+#: includes/admin-alerts.php:730
+#, php-format
+msgid "New %s"
+msgstr ""
+
+#. translators: %s: comment type (comment, pingback or trackback).
+#: includes/admin-alerts.php:734
+#, php-format
+msgid "Awaiting moderation: %s"
+msgstr ""
+
+#: includes/admin-alerts.php:744
+msgid "Author"
+msgstr ""
+
+#: includes/admin-alerts.php:749
+msgid "Post"
+msgstr ""
+
+#. translators: %s: username.
+#: includes/admin-alerts.php:793
+#, php-format
+msgid "**%s** has just registered."
+msgstr ""
+
+#: includes/admin-alerts.php:796
+msgid "Username"
+msgstr ""
+
+#: includes/admin-alerts.php:801
+msgid "Role"
+msgstr ""
+
+#: includes/admin-alerts.php:806
+msgid "Created by"
+msgstr ""
+
+#: includes/admin-alerts.php:807
+msgid "Self-registration"
+msgstr ""
+
+#. translators: %s: username.
+#: includes/admin-alerts.php:829
+#, php-format
+msgid "The password of **%s** was changed."
+msgstr ""
+
+#: includes/admin-alerts.php:837
+msgid "Via"
+msgstr ""
+
+#: includes/admin-alerts.php:842
+msgid "Changed by"
+msgstr ""
+
+#: includes/admin-alerts.php:862
+msgid "Reset link"
+msgstr ""
+
+#: includes/admin-alerts.php:883
+msgid "Profile update"
+msgstr ""
+
+#. translators: %s: username.
+#: includes/admin-alerts.php:903
+#, php-format
+msgid "A password reset link was requested for **%s**."
+msgstr ""
+
+#: includes/admin-alerts.php:926
+msgid "The administration email address of the site was changed."
+msgstr ""
+
+#: includes/admin-alerts.php:955
+msgid "WordPress"
+msgstr ""
+
+#: includes/admin-alerts.php:956
+msgid "Plugins"
+msgstr ""
+
+#: includes/admin-alerts.php:957
+msgid "Themes"
+msgstr ""
+
+#: includes/admin-alerts.php:958
+msgid "Translations"
+msgstr ""
+
+#. translators: %s: update type (WordPress, Plugins, Themes or Translations).
+#: includes/admin-alerts.php:994
+#, php-format
+msgid "%s — updated"
+msgstr ""
+
+#. translators: %s: update type (WordPress, Plugins, Themes or Translations).
+#: includes/admin-alerts.php:1001
+#, php-format
+msgid "%s — failed"
+msgstr ""
+
+#: includes/admin-alerts.php:1013
+msgid "Automatic updates: some failed"
+msgstr ""
+
+#. translators: 1: number of successful updates, 2: number of failed updates.
+#: includes/admin-alerts.php:1016
+#, php-format
+msgid "%1$d succeeded, %2$d failed."
+msgstr ""
+
+#: includes/admin-alerts.php:1055
+msgid "Location"
+msgstr ""
+
+#: includes/admin-alerts.php:1063
+msgid "🚨 Fatal error detected"
+msgstr ""
+
+#: includes/admin-alerts.php:1064
+msgid "WordPress hit a fatal error and sent the recovery mode email to the site administrator."
+msgstr ""
+
+#: includes/admin-alerts.php:1097
+msgid "Data export request confirmed"
+msgstr ""
+
+#: includes/admin-alerts.php:1097
+msgid "Data erasure request confirmed"
+msgstr ""
+
+#: includes/admin-alerts.php:1098
+msgid "A user confirmed a privacy request. Review it in the admin area."
+msgstr ""
+
+#: includes/admin-alerts.php:1101
+msgid "Request ID"
+msgstr ""
+
+#: includes/ajax-test.php:46
+msgid "Test message (Admin alerts)"
+msgstr ""
+
+#. translators: %s: site name.
+#: includes/ajax-test.php:48
+#, php-format
+msgid "Admin alerts of %s will be delivered to this channel."
 msgstr ""

@@ -25,6 +25,7 @@ function init_plugin_suite_pulse_for_discord_ajax_test() {
     $rich     = isset( $_POST['rich'] ) && '1' === sanitize_text_field( wp_unslash( $_POST['rich'] ) );
     $context  = isset( $_POST['context'] ) ? sanitize_key( wp_unslash( $_POST['context'] ) ) : 'general';
     $is_wc    = 'woocommerce' === $context;
+    $is_admin = 'admin' === $context;
 
     if ( empty( $webhook ) ) {
         wp_send_json_error( array( 'message' => __( 'Please enter a webhook URL first.', 'init-pulse-for-discord' ) ) );
@@ -41,6 +42,10 @@ function init_plugin_suite_pulse_for_discord_ajax_test() {
         $test_title = __( 'Test message (WooCommerce)', 'init-pulse-for-discord' );
         /* translators: %s: site name. */
         $test_body  = sprintf( __( 'WooCommerce notifications of %s will be delivered to this channel.', 'init-pulse-for-discord' ), $site_name );
+    } elseif ( $is_admin ) {
+        $test_title = __( 'Test message (Admin alerts)', 'init-pulse-for-discord' );
+        /* translators: %s: site name. */
+        $test_body  = sprintf( __( 'Admin alerts of %s will be delivered to this channel.', 'init-pulse-for-discord' ), $site_name );
     } else {
         $test_title = __( 'Test message', 'init-pulse-for-discord' );
         /* translators: %s: site name. */
@@ -66,7 +71,7 @@ function init_plugin_suite_pulse_for_discord_ajax_test() {
         );
     } else {
         $payload = array(
-            'content'  => $is_wc
+            'content'  => ( $is_wc || $is_admin )
                 ? '✅ ' . $test_body
                 : sprintf(
                     /* translators: %s: site name. */
